@@ -6,6 +6,23 @@
 <title>PAKK</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* Added for real listings: selected card + details dialog */
+  .match{cursor:pointer}
+  .match.is-selected{outline:3px solid #0F766E;outline-offset:-3px}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  #detail .dphoto{width:100%;height:190px;object-fit:cover;border-radius:12px;margin:0 0 1rem;display:block}
+  #detail{border:none;border-radius:18px;padding:1.5rem;width:min(92vw,460px);box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit}
+  #detail::backdrop{background:rgba(0,0,0,.45)}
+  #detail h3{margin:0 0 .25rem}
+  #detail .addr{color:#666;margin:0}
+  #detail dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:1.1rem 0}
+  #detail dt{color:#666}
+  #detail dd{margin:0;font-weight:600}
+  #detail .dlg-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  #detail .call-link{display:inline-block;text-decoration:none;text-align:center}
+  #detail .note{font-size:.85rem;color:#666;margin:.9rem 0 0}
+</style>
 </head>
 <body>
 
@@ -72,8 +89,8 @@
       <p id="areaNote"></p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="count">4</b><span>Strong matches</span></div>
-      <div class="stat"><b>6</b><span>New this week</span></div>
+      <div class="stat"><b id="count">0</b><span>Strong matches</span></div>
+      <div class="stat"><b id="newCount">0</b><span>New this week</span></div>
     </div>
   </div>
 
@@ -92,7 +109,7 @@
       <p class="lead">Your top homes share the three things you care about most.</p>
       <div class="item"><b>Under budget</b><span id="w-budget"></span></div>
       <div class="item"><b>Easy commute</b><span id="w-commute"></span></div>
-      <div class="item"><b>Walkable life</b><span id="w-walk"></span></div>
+      <div class="item"><b>Fresh listings</b><span id="w-fresh"></span></div>
     </aside>
   </div>
 </section>
@@ -129,6 +146,9 @@
   </form>
 </dialog>
 
+<!-- Listing details -->
+<dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
+
 <script>
 const MIDTOWN = {name:"Midtown Manhattan", lat:40.7484, lon:-73.9878};
 const HOBOKEN = {name:"Hoboken, NJ 07030", lat:40.7440, lon:-74.0324};
@@ -140,12 +160,43 @@ const MODES = {
   train:{label:"Train", phrase:"by PATH train", mph:22, fixed:14}
 };
 
-const homes = [
-  {name:"Hudson Estates", img:"images/hudson-estates.jpg", hood:"1202 Hudson St, Hoboken, NJ", price:2750, walk:96, lat:40.7505, lon:-74.0270, cls:"", tags:["Pet friendly","Good transit"], vibes:["Walkable & lively","Nightlife & dining"]},
-  {name:"Park + Garden", img:"images/park-garden.jpg", hood:"1450 Garden St, Hoboken, NJ", price:3050, walk:90, lat:40.7562, lon:-74.0322, cls:"c2", tags:["Uptown Hoboken","Quiet blocks"], vibes:["Quiet & residential","Green & outdoorsy","Family-friendly"]},
-  {name:"Maxwell Place", img:"images/maxwell-place.jpg", hood:"1125 Maxwell Ln, Hoboken, NJ", price:3900, walk:92, lat:40.7490, lon:-74.0252, cls:"c3", tags:["Waterfront","Hudson views"], vibes:["Green & outdoorsy","Family-friendly","Walkable & lively"]},
-  {name:"Washington Estates", img:"images/washington-estates.jpg", hood:"1213 Washington St, Hoboken, NJ", price:3200, walk:97, lat:40.7512, lon:-74.0297, cls:"c4", tags:["Washington St dining","Pet friendly"], vibes:["Nightlife & dining","Walkable & lively"]}
-];
+// Real listings are loaded from listings.json (created by fetch_listings.py)
+const MAX_SHOWN = 30;
+const SEL_KEY = "pakk.selectedHome";
+let homes = [];
+let updated = "";
+let loadError = "";
+let selectedId = null;
+try { selectedId = localStorage.getItem(SEL_KEY); } catch (e) {}
+
+function normalize(l, i) {
+  return {
+    id:l.id,
+    name:l.street ? l.street + (l.unit ? ", " + l.unit : "") : l.address,
+    hood:l.address, price:l.rent, lat:l.lat, lon:l.lng,
+    beds:l.beds, baths:l.baths, sqft:l.sqft, type:l.type, days:l.daysOnMarket,
+    listed:l.listedDate, built:l.yearBuilt, office:l.office, phone:l.officePhone,
+    vibes:l.vibe ? [l.vibe] : [],
+    cls:["", "c2", "c3", "c4"][i % 4]
+  };
+}
+
+const loaded = fetch("listings.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    updated = (d.updated || "").slice(0, 10);
+    homes = (d.listings || [])
+      .filter(l => l.id && l.rent && typeof l.lat === "number" && typeof l.lng === "number")
+      .map(normalize);
+  })
+  .catch(() => {
+    loadError = "Could not load listings.json. Run fetch_listings.py, commit the file, and open the site through GitHub Pages (not by double-clicking index.html).";
+  });
+
+// Optional photos: photos.json maps a listing id to an image path (or a list of paths)
+let photos = {};
+const photosLoaded = fetch("photos.json").then(r => r.ok ? r.json() : {}).then(p => { photos = p || {}; }).catch(() => {});
+const photoFor = id => { const p = photos[id]; return Array.isArray(p) ? (p[0] || "") : (p || ""); };
 
 const prefs = {loc:"07030", destZip:"", area:HOBOKEN, dest:MIDTOWN, mode:"drive", maxMin:45, budget:4000, vibe:"", other:""};
 
@@ -158,6 +209,9 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
 
 const parseBudget = v => parseInt(String(v).replace(/\D/g, ""), 10) || 0;
 const avg = (list, f) => Math.round(list.reduce((sum, x) => sum + f(x), 0) / list.length);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bedLabel = b => b == null ? "—" : b === 0 ? "Studio" : b + " bed";
+const phoneText = p => { const d = String(p || "").replace(/\D/g, ""); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : (p || ""); };
 
 // Straight-line distance in miles (haversine)
 function miles(a, b) {
@@ -210,38 +264,96 @@ function render() {
     .map(h => ({...h, min: commuteMin(h, dest, mode), under: budget - h.price}));
   const fits = nearby.filter(h => h.min <= maxMin && h.under >= 0 && (!vibe || h.vibes.includes(vibe)))
     .sort((a, b) => a.min - b.min);
+  const shown = fits.slice(0, MAX_SHOWN);
 
-  $("#areaNote").textContent = `Showing homes near ${area.name}. Commute times are estimated ${m.phrase} to ${dest.name}.`;
+  $("#areaNote").textContent = `Showing real listings near ${area.name}. Commute times are estimated ${m.phrase} to ${dest.name}.` +
+    (fits.length > MAX_SHOWN ? ` Showing the ${MAX_SHOWN} shortest commutes.` : "") + (updated ? ` Listings updated ${updated}.` : "");
   $("#v-loc").textContent = area.name;
   $("#v-budget").textContent = "Up to $" + budget.toLocaleString();
   $("#v-commute").textContent = `${m.label}, under ${maxMin} min`;
   $("#v-vibe").textContent = prefs.vibe === "other" ? (prefs.other || "Custom") : (prefs.vibe || "Any vibe");
   $("#count").textContent = fits.length;
+  $("#newCount").textContent = fits.filter(h => h.days != null && h.days <= 7).length;
 
   $("#w-budget").textContent = fits.length ? `Average savings of $${avg(fits, h => h.under)}/month` : "No matches yet";
   $("#w-commute").textContent = fits.length ? `Average trip is ${avg(fits, h => h.min)} min ${m.phrase}` : "No matches yet";
-  $("#w-walk").textContent = fits.length ? `Average Walk Score is ${avg(fits, h => h.walk)}` : "No matches yet";
+  $("#w-fresh").textContent = fits.length ? `Average listing is ${avg(fits, h => h.days || 0)} days old` : "No matches yet";
 
   let empty = "";
-  if (!nearby.length) empty = "We only have sample listings in Hoboken right now. Try ZIP code 07030.";
+  if (loadError) empty = loadError;
+  else if (!homes.length) empty = "Loading listings…";
+  else if (!nearby.length) empty = "We only have real listings for Hoboken right now. Try ZIP code 07030.";
   else if (!fits.length) empty = "No homes fit those limits. Try a longer commute, a higher budget, or a different vibe.";
 
-  $("#list").innerHTML = empty ? `<div class="empty">${empty}</div>` : fits.map(h => `
-    <article class="match">
-      <div class="photo ${h.cls}"><img src="${h.img}" alt="${h.name} exterior" onerror="this.remove()"></div>
+  $("#list").innerHTML = empty ? `<div class="empty">${esc(empty)}</div>` : shown.map(h => `
+    <article class="match${h.id === selectedId ? " is-selected" : ""}" data-id="${esc(h.id)}">
+      <div class="photo ${h.cls}">${photoFor(h.id) ? `<img src="${esc(photoFor(h.id))}" alt="${esc(h.name)} exterior" onerror="this.remove()">` : ""}</div>
       <div class="info">
-        <div class="row"><h3>${h.name}</h3><span class="price">$${h.price.toLocaleString()}</span></div>
-        <div class="hood">${h.hood}</div>
+        <div class="row"><h3>${esc(h.name)}</h3><span class="price">$${h.price.toLocaleString()}</span></div>
+        <div class="hood">${esc(h.hood)}</div>
         <div class="metrics">
           <div><b>${h.min} min</b><span>est. ${m.phrase}</span></div>
-          <div><b>${h.walk}</b><span>Walk Score</span></div>
+          <div><b>${bedLabel(h.beds)}</b><span>${esc(h.baths ?? "—")} bath</span></div>
           <div><b>$${h.under}</b><span>Under budget</span></div>
         </div>
-        <div class="tags">${h.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-        <div class="actions"><button class="btn-ghost">View Details</button><button class="btn-solid">Request Tour</button></div>
+        <div class="tags">${[h.type, h.sqft ? h.sqft.toLocaleString() + " sq ft" : "", h.days != null ? h.days + (h.days === 1 ? " day" : " days") + " on market" : ""]
+          .filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="actions">
+          <button class="btn-ghost" type="button" data-details="${esc(h.id)}">View Details</button>
+          <button class="btn-solid" type="button" data-select="${esc(h.id)}">${h.id === selectedId ? "Selected ✓" : "Select home"}</button>
+        </div>
       </div>
     </article>`).join("");
 }
+
+// Selecting a home (saved in the browser)
+function toggleSelect(id) {
+  selectedId = selectedId === id ? null : id;
+  try { selectedId ? localStorage.setItem(SEL_KEY, selectedId) : localStorage.removeItem(SEL_KEY); } catch (e) {}
+  render();
+  if ($("#detail").open) openDetail(id);
+}
+
+// Listing details dialog
+function openDetail(id) {
+  const h = homes.find(x => x.id === id);
+  if (!h) return;
+  const sel = id === selectedId;
+  const rows = [
+    ["Rent", "$" + h.price.toLocaleString() + "/mo"],
+    ["Bedrooms", bedLabel(h.beds)],
+    ["Bathrooms", h.baths ?? "—"],
+    h.sqft ? ["Size", h.sqft.toLocaleString() + " sq ft"] : null,
+    h.type ? ["Type", h.type] : null,
+    h.built ? ["Year built", h.built] : null,
+    h.listed ? ["Listed", h.listed] : null,
+    h.days != null ? ["On market", h.days + (h.days === 1 ? " day" : " days")] : null,
+    h.office ? ["Listed by", h.office] : null
+  ].filter(Boolean);
+  const tel = String(h.phone || "").replace(/\D/g, "");
+  $("#detailBody").innerHTML = `
+    ${photoFor(id) ? `<img class="dphoto" src="${esc(photoFor(id))}" alt="${esc(h.name)} exterior" onerror="this.remove()">` : ""}
+    <h3 id="detailTitle">${esc(h.name)}</h3>
+    <p class="addr">${esc(h.hood)}</p>
+    <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <div class="dlg-actions">
+      ${tel ? `<a class="btn-primary call-link" href="tel:${esc(tel)}">Call ${esc(phoneText(h.phone))} to request a tour</a>` : ""}
+      <button class="btn-solid" type="button" id="detailSelect">${sel ? "Selected ✓" : "Select home"}</button>
+      <button class="btn-ghost" type="button" id="detailClose">Close</button>
+    </div>
+    <p class="note">Listing data from RentCast. Confirm details with the listing office.</p>`;
+  $("#detailSelect").addEventListener("click", () => toggleSelect(id));
+  $("#detailClose").addEventListener("click", () => $("#detail").close());
+  if (!$("#detail").open) $("#detail").showModal();
+}
+
+// Clicking anywhere on a listing opens its details; the Select button just selects
+$("#list").addEventListener("click", e => {
+  const s = e.target.closest("[data-select]");
+  if (s) { toggleSelect(s.dataset.select); return; }
+  const card = e.target.closest(".match");
+  if (card) openDetail(card.dataset.id);
+});
 
 // Landing search: look up the ZIP, save preferences, go to login
 $("#searchForm").addEventListener("submit", async e => {
@@ -294,7 +406,9 @@ $("#prefsForm").addEventListener("submit", async e => {
   render();
   dlg.close();
 });
+
 render();
+Promise.all([loaded, photosLoaded]).then(render);
 </script>
 </body>
 </html>
