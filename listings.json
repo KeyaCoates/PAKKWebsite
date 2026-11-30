@@ -1,8 +1,624 @@
 {
-  "updated": "2026-11-30T02:50:14+00:00",
+  "updated": "2026-11-30T03:12:24+00:00",
   "source": "RentCast",
   "count": 131,
   "listings": [
+    {
+      "id": "423-Jefferson-St,-Apt-6,-Hoboken,-NJ-07030",
+      "address": "423 Jefferson St, Apt 6, Hoboken, NJ 07030",
+      "street": "423 Jefferson St",
+      "unit": "Apt 6",
+      "zip": "07030",
+      "lat": 40.743332,
+      "lng": -74.036489,
+      "type": "Townhouse",
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "rent": 3000,
+      "daysOnMarket": 11,
+      "listedDate": "2026-11-20",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "71-Garden-St,-Hoboken,-NJ-07030",
+      "address": "71 Garden St, Hoboken, NJ 07030",
+      "street": "71 Garden St",
+      "unit": null,
+      "zip": "07030",
+      "lat": 40.736748,
+      "lng": -74.032766,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 660,
+      "rent": 2755,
+      "daysOnMarket": 960,
+      "listedDate": "2024-04-15",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Nightlife & dining"
+    },
+    {
+      "id": "771-Jackson-St,-Hoboken,-NJ-07030",
+      "address": "771 Jackson St, Hoboken, NJ 07030",
+      "street": "771 Jackson St",
+      "unit": null,
+      "zip": "07030",
+      "lat": 40.748225,
+      "lng": -74.038095,
+      "type": "Apartment",
+      "beds": 0,
+      "baths": 1,
+      "sqft": null,
+      "rent": 2940,
+      "daysOnMarket": 960,
+      "listedDate": "2024-04-15",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "830-Madison-St,-Unit-890,-Hoboken,-NJ-07030",
+      "address": "830 Madison St, Unit 890, Hoboken, NJ 07030",
+      "street": "830 Madison St",
+      "unit": "Unit 890",
+      "zip": "07030",
+      "lat": 40.748516,
+      "lng": -74.036453,
+      "type": "Apartment",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1040,
+      "rent": 5690,
+      "daysOnMarket": 844,
+      "listedDate": "2024-08-09",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "800-Madison-St,-Hoboken,-NJ-07030",
+      "address": "800 Madison St, Hoboken, NJ 07030",
+      "street": "800 Madison St",
+      "unit": null,
+      "zip": "07030",
+      "lat": 40.74792,
+      "lng": -74.03668,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 739,
+      "rent": 3715,
+      "daysOnMarket": 949,
+      "listedDate": "2024-04-26",
+      "yearBuilt": 2008,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "824-Monroe-St,-Unit-1240952P,-Hoboken,-NJ-07030",
+      "address": "824 Monroe St, Unit 1240952P, Hoboken, NJ 07030",
+      "street": "824 Monroe St",
+      "unit": "Unit 1240952P",
+      "zip": "07030",
+      "lat": 40.748737,
+      "lng": -74.037933,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "rent": 4176,
+      "daysOnMarket": 446,
+      "listedDate": "2025-09-11",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "77-Park-Ave,-Hoboken,-NJ-07030",
+      "address": "77 Park Ave, Hoboken, NJ 07030",
+      "street": "77 Park Ave",
+      "unit": null,
+      "zip": "07030",
+      "lat": 40.736439,
+      "lng": -74.033532,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 803,
+      "rent": 4146,
+      "daysOnMarket": 336,
+      "listedDate": "2025-12-30",
+      "yearBuilt": 2000,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Nightlife & dining"
+    },
+    {
+      "id": "1131-Washington-St,-Hoboken,-NJ-07030",
+      "address": "1131 Washington St, Hoboken, NJ 07030",
+      "street": "1131 Washington St",
+      "unit": null,
+      "zip": "07030",
+      "lat": 40.75091,
+      "lng": -74.026381,
+      "type": "Apartment",
+      "beds": 3,
+      "baths": 1,
+      "sqft": 1200,
+      "rent": 4750,
+      "daysOnMarket": 222,
+      "listedDate": "2026-04-23",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "1024-Adams-St,-Apt-200,-Hoboken,-NJ-07030",
+      "address": "1024 Adams St, Apt 200, Hoboken, NJ 07030",
+      "street": "1024 Adams St",
+      "unit": "Apt 200",
+      "zip": "07030",
+      "lat": 40.750654,
+      "lng": -74.033781,
+      "type": "Multi-Family",
+      "beds": 5,
+      "baths": 5,
+      "sqft": 3460,
+      "rent": 17500,
+      "daysOnMarket": 138,
+      "listedDate": "2026-07-16",
+      "yearBuilt": null,
+      "office": "CORCORAN SAWYER SMITH",
+      "officePhone": "2014207393",
+      "website": null,
+      "agentWebsite": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "824-Madison-St,-Unit-1587125P,-Hoboken,-NJ-07030",
+      "address": "824 Madison St, Unit 1587125P, Hoboken, NJ 07030",
+      "street": "824 Madison St",
+      "unit": "Unit 1587125P",
+      "zip": "07030",
+      "lat": 40.748634,
+      "lng": -74.036522,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 742,
+      "rent": 4073,
+      "daysOnMarket": 133,
+      "listedDate": "2026-07-21",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "936-Willow-Ave,-Apt-3,-Hoboken,-NJ-07030",
+      "address": "936 Willow Ave, Apt 3, Hoboken, NJ 07030",
+      "street": "936 Willow Ave",
+      "unit": "Apt 3",
+      "zip": "07030",
+      "lat": 40.748959,
+      "lng": -74.03141,
+      "type": "Single Family",
+      "beds": 2,
+      "baths": 1,
+      "sqft": 780,
+      "rent": 3000,
+      "daysOnMarket": 130,
+      "listedDate": "2026-07-24",
+      "yearBuilt": null,
+      "office": "CORCORAN SAWYER SMITH",
+      "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealestate.com/",
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "82-Clinton-St,-Apt-2B,-Hoboken,-NJ-07030",
+      "address": "82 Clinton St, Apt 2B, Hoboken, NJ 07030",
+      "street": "82 Clinton St",
+      "unit": "Apt 2B",
+      "zip": "07030",
+      "lat": 40.737623,
+      "lng": -74.035999,
+      "type": "Condo",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1150,
+      "rent": 4700,
+      "daysOnMarket": 120,
+      "listedDate": "2026-08-03",
+      "yearBuilt": null,
+      "office": "CORCORAN SAWYER SMITH",
+      "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": null,
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "1131-Washington-St,-Apt-2,-Hoboken,-NJ-07030",
+      "address": "1131 Washington St, Apt 2, Hoboken, NJ 07030",
+      "street": "1131 Washington St",
+      "unit": "Apt 2",
+      "zip": "07030",
+      "lat": 40.750926,
+      "lng": -74.026405,
+      "type": "Multi-Family",
+      "beds": 3,
+      "baths": 1,
+      "sqft": 1250,
+      "rent": 4500,
+      "daysOnMarket": 102,
+      "listedDate": "2026-08-21",
+      "yearBuilt": null,
+      "office": "CORCORAN SAWYER SMITH",
+      "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "700-1st-St,-Unit-16PA,-Hoboken,-NJ-07030",
+      "address": "700 1st St, Unit 16PA, Hoboken, NJ 07030",
+      "street": "700 1st St",
+      "unit": "Unit 16PA",
+      "zip": "07030",
+      "lat": 40.739671,
+      "lng": -74.042401,
+      "type": "Multi-Family",
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 2372,
+      "rent": 9500,
+      "daysOnMarket": 103,
+      "listedDate": "2026-08-20",
+      "yearBuilt": null,
+      "office": "COMPASS NEW JERSEY, LLC",
+      "officePhone": "2016274947",
+      "website": "https://www.compass.com/",
+      "agentWebsite": "http://www.sohoboken.com",
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "251-14th-St,-Unit-201,-Hoboken,-NJ-07030",
+      "address": "251 14th St, Unit 201, Hoboken, NJ 07030",
+      "street": "251 14th St",
+      "unit": "Unit 201",
+      "zip": "07030",
+      "lat": 40.753559,
+      "lng": -74.028999,
+      "type": "Multi-Family",
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1567,
+      "rent": 7995,
+      "daysOnMarket": 90,
+      "listedDate": "2026-09-02",
+      "yearBuilt": null,
+      "office": "Coldwell Banker Realty - Hoboken  Office",
+      "officePhone": "2017983300",
+      "website": "https://www.coldwellbankerhomes.com/nj/hoboken/office/hoboken-office/oid_1528/",
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "84-Adams-St,-Apt-4H,-Hoboken,-NJ-07030",
+      "address": "84 Adams St, Apt 4H, Hoboken, NJ 07030",
+      "street": "84 Adams St",
+      "unit": "Apt 4H",
+      "zip": "07030",
+      "lat": 40.738097,
+      "lng": -74.037811,
+      "type": "Condo",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1013,
+      "rent": 4800,
+      "daysOnMarket": 88,
+      "listedDate": "2026-09-04",
+      "yearBuilt": null,
+      "office": "C3 - COE10 - New Jersey",
+      "officePhone": "8622082287",
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "727-Adams-St,-Apt-202,-Hoboken,-NJ-07030",
+      "address": "727 Adams St, Apt 202, Hoboken, NJ 07030",
+      "street": "727 Adams St",
+      "unit": "Apt 202",
+      "zip": "07030",
+      "lat": 40.746925,
+      "lng": -74.034538,
+      "type": "Multi-Family",
+      "beds": 4,
+      "baths": 3,
+      "sqft": 1794,
+      "rent": 11900,
+      "daysOnMarket": 81,
+      "listedDate": "2026-09-11",
+      "yearBuilt": null,
+      "office": "Coldwell Banker Realty - Hoboken  Office",
+      "officePhone": "2017983300",
+      "website": "https://www.coldwellbankerhomes.com/nj/hoboken/office/hoboken-office/oid_1528/",
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "1331-Grand-St,-Apt-508,-Hoboken,-NJ-07030",
+      "address": "1331 Grand St, Apt 508, Hoboken, NJ 07030",
+      "street": "1331 Grand St",
+      "unit": "Apt 508",
+      "zip": "07030",
+      "lat": 40.753765,
+      "lng": -74.031204,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "rent": 3600,
+      "daysOnMarket": 82,
+      "listedDate": "2026-09-10",
+      "yearBuilt": null,
+      "office": "H PROPERTY BROKERS",
+      "officePhone": "2014740500",
+      "website": "http://www.hudsonpm.com",
+      "agentWebsite": null,
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "332-Jefferson-St,-Hoboken,-NJ-07030",
+      "address": "332 Jefferson St, Hoboken, NJ 07030",
+      "street": "332 Jefferson St",
+      "unit": null,
+      "zip": "07030",
+      "lat": 40.742171,
+      "lng": -74.037862,
+      "type": "Apartment",
+      "beds": 2,
+      "baths": 1,
+      "sqft": 1000,
+      "rent": 3700,
+      "daysOnMarket": 697,
+      "listedDate": "2025-01-03",
+      "yearBuilt": null,
+      "office": null,
+      "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "72-Park-Ave,-Apt-3B,-Hoboken,-NJ-07030",
+      "address": "72 Park Ave, Apt 3B, Hoboken, NJ 07030",
+      "street": "72 Park Ave",
+      "unit": "Apt 3B",
+      "zip": "07030",
+      "lat": 40.736876,
+      "lng": -74.034101,
+      "type": "Apartment",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1235,
+      "rent": 5500,
+      "daysOnMarket": 78,
+      "listedDate": "2026-09-14",
+      "yearBuilt": null,
+      "office": "Exp Realty Llc",
+      "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": "triplemint.com",
+      "vibe": "Nightlife & dining"
+    },
+    {
+      "id": "216-Madison-St,-Unit-3L,-Hoboken,-NJ-07030",
+      "address": "216 Madison St, Unit 3L, Hoboken, NJ 07030",
+      "street": "216 Madison St",
+      "unit": "Unit 3L",
+      "zip": "07030",
+      "lat": 40.740875,
+      "lng": -74.038818,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "rent": 3350,
+      "daysOnMarket": 68,
+      "listedDate": "2026-09-24",
+      "yearBuilt": null,
+      "office": "Nest Seekers Hoboken",
+      "officePhone": "2014207225",
+      "website": null,
+      "agentWebsite": null,
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "94-Clinton-St,-Apt-4A,-Hoboken,-NJ-07030",
+      "address": "94 Clinton St, Apt 4A, Hoboken, NJ 07030",
+      "street": "94 Clinton St",
+      "unit": "Apt 4A",
+      "zip": "07030",
+      "lat": 40.738167,
+      "lng": -74.035755,
+      "type": "Multi-Family",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1259,
+      "rent": 5500,
+      "daysOnMarket": 70,
+      "listedDate": "2026-09-22",
+      "yearBuilt": null,
+      "office": "Keller Williams City Life Realty",
+      "officePhone": "2016598600",
+      "website": "www.kw-citylife.com",
+      "agentWebsite": "http://www.livingonthehudson.com/",
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "800-Jackson-St,-Apt-605,-Hoboken,-NJ-07030",
+      "address": "800 Jackson St, Apt 605, Hoboken, NJ 07030",
+      "street": "800 Jackson St",
+      "unit": "Apt 605",
+      "zip": "07030",
+      "lat": 40.748765,
+      "lng": -74.038358,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 800,
+      "rent": 3750,
+      "daysOnMarket": 66,
+      "listedDate": "2026-09-26",
+      "yearBuilt": null,
+      "office": "Brown Harris Stevens",
+      "officePhone": "2129069200",
+      "website": "http://www.bhsusa.com/",
+      "agentWebsite": "http://hobokenhomes.com/agents/aboutme.php",
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "1400-Hudson-St,-Apt-424,-Hoboken,-NJ-07030",
+      "address": "1400 Hudson St, Apt 424, Hoboken, NJ 07030",
+      "street": "1400 Hudson St",
+      "unit": "Apt 424",
+      "zip": "07030",
+      "lat": 40.75392,
+      "lng": -74.025087,
+      "type": "Multi-Family",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 634,
+      "rent": 3850,
+      "daysOnMarket": 62,
+      "listedDate": "2026-09-30",
+      "yearBuilt": null,
+      "office": "COMPASS NEW JERSEY, LLC",
+      "officePhone": "2016274947",
+      "website": "https://www.compass.com/",
+      "agentWebsite": "http://www.hobokenhomefinder.com",
+      "vibe": "Quiet & residential"
+    },
+    {
+      "id": "404-Madison-St,-Unit-2R,-Hoboken,-NJ-07030",
+      "address": "404 Madison St, Unit 2R, Hoboken, NJ 07030",
+      "street": "404 Madison St",
+      "unit": "Unit 2R",
+      "zip": "07030",
+      "lat": 40.742989,
+      "lng": -74.038132,
+      "type": "Multi-Family",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 600,
+      "rent": 2975,
+      "daysOnMarket": 61,
+      "listedDate": "2026-10-01",
+      "yearBuilt": null,
+      "office": "CORCORAN SAWYER SMITH",
+      "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealestate.com/",
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "613-Monroe-St,-Apt-4,-Hoboken,-NJ-07030",
+      "address": "613 Monroe St, Apt 4, Hoboken, NJ 07030",
+      "street": "613 Monroe St",
+      "unit": "Apt 4",
+      "zip": "07030",
+      "lat": 40.745557,
+      "lng": -74.037934,
+      "type": "Condo",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1324,
+      "rent": 4950,
+      "daysOnMarket": 57,
+      "listedDate": "2026-10-05",
+      "yearBuilt": null,
+      "office": "COMPASS NEW JERSEY, LLC",
+      "officePhone": "2016274947",
+      "website": "https://www.compass.com/",
+      "agentWebsite": "https://www.horvitzgroup.com",
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "516-Park-Ave,-Apt-6,-Hoboken,-NJ-07030",
+      "address": "516 Park Ave, Apt 6, Hoboken, NJ 07030",
+      "street": "516 Park Ave",
+      "unit": "Apt 6",
+      "zip": "07030",
+      "lat": 40.743343,
+      "lng": -74.032143,
+      "type": "Multi-Family",
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "rent": 2500,
+      "daysOnMarket": 57,
+      "listedDate": "2026-10-05",
+      "yearBuilt": null,
+      "office": "CORCORAN SAWYER SMITH",
+      "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
+      "vibe": "Family-friendly"
+    },
+    {
+      "id": "38-Jackson-St,-Apt-515,-Hoboken,-NJ-07030",
+      "address": "38 Jackson St, Apt 515, Hoboken, NJ 07030",
+      "street": "38 Jackson St",
+      "unit": "Apt 515",
+      "zip": "07030",
+      "lat": 40.736629,
+      "lng": -74.042007,
+      "type": "Condo",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 791,
+      "rent": 4500,
+      "daysOnMarket": 57,
+      "listedDate": "2026-10-05",
+      "yearBuilt": null,
+      "office": "EXP Realty, LLC",
+      "officePhone": "6105174117",
+      "website": "http://www.exprealty.com",
+      "agentWebsite": null,
+      "vibe": "Family-friendly"
+    },
     {
       "id": "303-Madison-St,-Hoboken,-NJ-07030",
       "address": "303 Madison St, Hoboken, NJ 07030",
@@ -21,6 +637,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -41,6 +659,8 @@
       "yearBuilt": null,
       "office": "Exp Realty Llc",
       "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": "www.homesbybonk.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -61,6 +681,8 @@
       "yearBuilt": 2021,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "libertyrealty.com",
       "vibe": "Family-friendly"
     },
     {
@@ -81,6 +703,8 @@
       "yearBuilt": null,
       "office": "Nest Seekers Hoboken",
       "officePhone": "2014207225",
+      "website": null,
+      "agentWebsite": "https://www.nestseekers.com/agent/priscila-santana",
       "vibe": "Green & outdoorsy"
     },
     {
@@ -101,6 +725,8 @@
       "yearBuilt": null,
       "office": "Exp Realty Llc",
       "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -121,6 +747,8 @@
       "yearBuilt": 1920,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -141,6 +769,8 @@
       "yearBuilt": null,
       "office": "Brown Harris Stevens",
       "officePhone": "2129069200",
+      "website": "http://www.bhsusa.com/",
+      "agentWebsite": "https://www.halstead.com/real-estate-agent/sharon-shahinian",
       "vibe": "Family-friendly"
     },
     {
@@ -161,6 +791,8 @@
       "yearBuilt": 2010,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -181,6 +813,8 @@
       "yearBuilt": 2013,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -201,6 +835,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -221,6 +857,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -241,6 +879,8 @@
       "yearBuilt": null,
       "office": "Serhant New Jersey LLC",
       "officePhone": "2012648305",
+      "website": null,
+      "agentWebsite": "http://theadamogroupnj.com",
       "vibe": "Family-friendly"
     },
     {
@@ -261,6 +901,8 @@
       "yearBuilt": null,
       "office": "COMPASS NEW JERSEY, LLC",
       "officePhone": "2016274947",
+      "website": "https://www.compass.com/",
+      "agentWebsite": "http://www.eddieperezgroup.com",
       "vibe": "Family-friendly"
     },
     {
@@ -281,6 +923,8 @@
       "yearBuilt": null,
       "office": "COMPASS NEW JERSEY, LLC",
       "officePhone": "2016274947",
+      "website": "https://www.compass.com/",
+      "agentWebsite": "https://www.theagencyre.com/agent/carolyn-studham",
       "vibe": "Quiet & residential"
     },
     {
@@ -301,6 +945,8 @@
       "yearBuilt": null,
       "office": "The Agency One Rock",
       "officePhone": "2019754141",
+      "website": "https://www.theagencyonerock.com/",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -321,6 +967,8 @@
       "yearBuilt": null,
       "office": "Exp Realty Llc",
       "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": "http://www.deanclarkgroup.com",
       "vibe": "Family-friendly"
     },
     {
@@ -341,6 +989,8 @@
       "yearBuilt": null,
       "office": "Keller Williams Park Views",
       "officePhone": "2019390050",
+      "website": null,
+      "agentWebsite": "http://reneecondongroup.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -361,6 +1011,8 @@
       "yearBuilt": null,
       "office": "ENGEL & VOLKERS HOBOKEN",
       "officePhone": "2017928300",
+      "website": "https://www.evrealestate.com/",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -381,6 +1033,8 @@
       "yearBuilt": 2016,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -401,6 +1055,8 @@
       "yearBuilt": null,
       "office": "Exp Realty Llc",
       "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": "http://www.thengaigroup.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -421,6 +1077,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -441,6 +1099,8 @@
       "yearBuilt": null,
       "office": "J4 Broker",
       "officePhone": "2013206900",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -461,6 +1121,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -481,6 +1143,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -501,6 +1165,8 @@
       "yearBuilt": null,
       "office": "COMPASS NEW JERSEY, LLC",
       "officePhone": "2016274947",
+      "website": "http://www.compass.com",
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -521,6 +1187,8 @@
       "yearBuilt": null,
       "office": "Exp Realty Llc",
       "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -541,6 +1209,8 @@
       "yearBuilt": null,
       "office": "Keller Williams City Life Realty",
       "officePhone": "2016598600",
+      "website": "www.kwcitylife.com",
+      "agentWebsite": "http://www.elizabethrakela.com",
       "vibe": "Family-friendly"
     },
     {
@@ -561,6 +1231,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -581,6 +1253,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://corcoranss.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -601,6 +1275,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -621,6 +1297,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -641,6 +1319,8 @@
       "yearBuilt": null,
       "office": "HYST REALTY GROUP, LLC",
       "officePhone": "2014828848",
+      "website": "www.hystrealty.com/indexpcs.php",
+      "agentWebsite": "http://www.riverstreetrealty.com",
       "vibe": "Family-friendly"
     },
     {
@@ -661,6 +1341,8 @@
       "yearBuilt": null,
       "office": "Weichert, Realtors - Hoboken",
       "officePhone": "8008391295",
+      "website": "http://www.weichert.com/search/agents/agentlist.aspx",
+      "agentWebsite": "http://theiemmellogroup.org/",
       "vibe": "Family-friendly"
     },
     {
@@ -681,6 +1363,8 @@
       "yearBuilt": 1999,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -701,6 +1385,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -721,6 +1407,8 @@
       "yearBuilt": null,
       "office": "COMPASS NEW JERSEY, LLC",
       "officePhone": "2016274947",
+      "website": "http://www.compass.com",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -741,6 +1429,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -761,6 +1451,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -781,6 +1473,8 @@
       "yearBuilt": null,
       "office": "The Agency ",
       "officePhone": "2015471500",
+      "website": null,
+      "agentWebsite": "https://www.theagencyre.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -801,6 +1495,8 @@
       "yearBuilt": null,
       "office": "COMPASS NEW JERSEY, LLC",
       "officePhone": "2016274947",
+      "website": "http://www.compass.com",
+      "agentWebsite": "padraicgallagher.com",
       "vibe": "Family-friendly"
     },
     {
@@ -821,6 +1517,8 @@
       "yearBuilt": null,
       "office": "Keller Williams City Life Realty",
       "officePhone": "2016598600",
+      "website": "www.kwcitylife.com",
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -841,6 +1539,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -861,6 +1561,8 @@
       "yearBuilt": null,
       "office": "Prominent Properties Sotheby's International Realty",
       "officePhone": "2017955200",
+      "website": "http://www.prominentproperties.com/",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -881,6 +1583,8 @@
       "yearBuilt": null,
       "office": "Keller Williams City Life Realty",
       "officePhone": "2016598600",
+      "website": "www.kwcitylife.com",
+      "agentWebsite": "http://www.elizabethrakela.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -901,6 +1605,8 @@
       "yearBuilt": 1908,
       "office": "PRIVE HAUS",
       "officePhone": "7329789097",
+      "website": null,
+      "agentWebsite": "https://lisapaster.tenhoeveadvisory.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -921,6 +1627,8 @@
       "yearBuilt": 1901,
       "office": "COLDWELL BANKER REALTY",
       "officePhone": "2012125026",
+      "website": "https://www.thejillbiggsgroup.com/",
+      "agentWebsite": "http://www.thejillbiggsgroup.com/",
       "vibe": "Nightlife & dining"
     },
     {
@@ -941,6 +1649,8 @@
       "yearBuilt": null,
       "office": "BOUTIQUE REALTY LLC",
       "officePhone": "2014335500",
+      "website": "http://www.boutiquerealtynj.com",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -961,6 +1671,8 @@
       "yearBuilt": null,
       "office": "Modern Spaces NJ LLC",
       "officePhone": "2019753887",
+      "website": null,
+      "agentWebsite": "http://allysonfoxrealestate.com",
       "vibe": "Walkable & lively"
     },
     {
@@ -981,6 +1693,8 @@
       "yearBuilt": null,
       "office": "Nest Seekers Hoboken",
       "officePhone": "2014207225",
+      "website": null,
+      "agentWebsite": "https://www.nestseekers.com/agent/priscila-santana",
       "vibe": "Quiet & residential"
     },
     {
@@ -1001,6 +1715,8 @@
       "yearBuilt": 2005,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1021,6 +1737,8 @@
       "yearBuilt": 2005,
       "office": "Coldwell Banker Realty",
       "officePhone": "9086589000",
+      "website": "https://www.coldwellbankerhomes.com//nj/bedminster-township/office/bedminster-bridgewater-office/oid_1461/",
+      "agentWebsite": "http://www.yasmineharounianazizi.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -1041,6 +1759,8 @@
       "yearBuilt": null,
       "office": "COLDWELL BANKER REALTY",
       "officePhone": "2012125026",
+      "website": "https://www.thejillbiggsgroup.com/",
+      "agentWebsite": "http://www.thejillbiggsgroup.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -1061,6 +1781,8 @@
       "yearBuilt": 2005,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1081,6 +1803,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
       "vibe": "Quiet & residential"
     },
     {
@@ -1101,6 +1825,8 @@
       "yearBuilt": 2016,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1121,6 +1847,8 @@
       "yearBuilt": 2007,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1141,6 +1869,8 @@
       "yearBuilt": null,
       "office": "Corcoran Sawyer Smith",
       "officePhone": "2014207393",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1161,6 +1891,8 @@
       "yearBuilt": null,
       "office": "Singleton Galmann Re",
       "officePhone": "2016565400",
+      "website": "www.singletongalmann.com",
+      "agentWebsite": "http://www.singletongalmann.com",
       "vibe": "Nightlife & dining"
     },
     {
@@ -1181,6 +1913,8 @@
       "yearBuilt": 2007,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1201,6 +1935,8 @@
       "yearBuilt": null,
       "office": "Keller Williams City Life Realty",
       "officePhone": "2016598600",
+      "website": "www.kwcitylife.com",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1221,6 +1957,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
       "vibe": "Walkable & lively"
     },
     {
@@ -1241,6 +1979,8 @@
       "yearBuilt": 1906,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1261,6 +2001,8 @@
       "yearBuilt": 1999,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1281,6 +2023,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
       "vibe": "Quiet & residential"
     },
     {
@@ -1301,6 +2045,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.libertyrealty.com/gail-spinelli",
       "vibe": "Family-friendly"
     },
     {
@@ -1321,6 +2067,8 @@
       "yearBuilt": 2013,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1341,6 +2089,8 @@
       "yearBuilt": 1989,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Nightlife & dining"
     },
     {
@@ -1361,6 +2111,8 @@
       "yearBuilt": null,
       "office": "COLDWELL BANKER REALTY",
       "officePhone": "2012125026",
+      "website": "https://www.thejillbiggsgroup.com/",
+      "agentWebsite": "http://www.thejillbiggsgroup.com/",
       "vibe": "Green & outdoorsy"
     },
     {
@@ -1381,6 +2133,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1401,6 +2155,8 @@
       "yearBuilt": 2003,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1421,6 +2177,8 @@
       "yearBuilt": null,
       "office": "Coldwell Banker Realty - Hoboken  Office",
       "officePhone": "2017983300",
+      "website": "https://www.coldwellbankerhomes.com/nj/hoboken/office/hoboken-office/oid_1528/",
+      "agentWebsite": "https://www.homesnap.com/jeffrey-radlin",
       "vibe": "Quiet & residential"
     },
     {
@@ -1441,6 +2199,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -1461,6 +2221,8 @@
       "yearBuilt": null,
       "office": "Exp Realty Llc",
       "officePhone": "8662016210",
+      "website": null,
+      "agentWebsite": "www.homesbybonk.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -1481,6 +2243,8 @@
       "yearBuilt": null,
       "office": "COMPASS NEW JERSEY, LLC",
       "officePhone": "2016274947",
+      "website": "https://www.compass.com/",
+      "agentWebsite": "http://gerardmattera.cbintouch.com/",
       "vibe": "Quiet & residential"
     },
     {
@@ -1501,6 +2265,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://ilyateam.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -1521,6 +2287,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Nightlife & dining"
     },
     {
@@ -1541,6 +2309,8 @@
       "yearBuilt": 2007,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1561,6 +2331,8 @@
       "yearBuilt": 2016,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1581,6 +2353,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -1601,6 +2375,8 @@
       "yearBuilt": null,
       "office": "J4 Broker",
       "officePhone": "2013206900",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1621,6 +2397,8 @@
       "yearBuilt": null,
       "office": "Coldwell Banker Realty - Hoboken  Office",
       "officePhone": "2017983300",
+      "website": "https://www.coldwellbankerhomes.com/nj/hoboken/office/hoboken-office/oid_1528/",
+      "agentWebsite": "http://www.hobokenmytown.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -1641,6 +2419,8 @@
       "yearBuilt": null,
       "office": "Keller Williams City Life Realty",
       "officePhone": "2016598600",
+      "website": "www.kwcitylife.com",
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1661,6 +2441,8 @@
       "yearBuilt": null,
       "office": "Nest Seekers Hoboken",
       "officePhone": "2014207225",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1681,6 +2463,8 @@
       "yearBuilt": 2015,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1701,6 +2485,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -1721,6 +2507,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -1741,6 +2529,8 @@
       "yearBuilt": 2000,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1761,6 +2551,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1781,6 +2573,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -1801,6 +2595,8 @@
       "yearBuilt": null,
       "office": "J4 Broker",
       "officePhone": "2013206900",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Nightlife & dining"
     },
     {
@@ -1821,6 +2617,8 @@
       "yearBuilt": null,
       "office": "Unlmtd Real Estate Brokerage",
       "officePhone": "7327477000",
+      "website": "http://www.unlmtdrealestate.com/",
+      "agentWebsite": null,
       "vibe": "Walkable & lively"
     },
     {
@@ -1841,6 +2639,8 @@
       "yearBuilt": null,
       "office": "H PROPERTY BROKERS",
       "officePhone": "2014740500",
+      "website": "http://www.hudsonpm.com",
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1861,6 +2661,8 @@
       "yearBuilt": null,
       "office": "ENGEL & VOLKERS HOBOKEN",
       "officePhone": "2017928300",
+      "website": "https://www.evrealestate.com/",
+      "agentWebsite": "http://www.lisatroyano-ascolese.evusa.com",
       "vibe": "Walkable & lively"
     },
     {
@@ -1881,6 +2683,8 @@
       "yearBuilt": null,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
     },
     {
@@ -1901,6 +2705,8 @@
       "yearBuilt": 2007,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Family-friendly"
     },
     {
@@ -1921,6 +2727,8 @@
       "yearBuilt": null,
       "office": "PROMINENT PROPERTIES SOTHEBY'S INTERNATIONAL REALTY",
       "officePhone": "2013337717",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Walkable & lively"
     },
     {
@@ -1941,567 +2749,9 @@
       "yearBuilt": 2019,
       "office": null,
       "officePhone": null,
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Quiet & residential"
-    },
-    {
-      "id": "771-Jackson-St,-Hoboken,-NJ-07030",
-      "address": "771 Jackson St, Hoboken, NJ 07030",
-      "street": "771 Jackson St",
-      "unit": null,
-      "zip": "07030",
-      "lat": 40.748225,
-      "lng": -74.038095,
-      "type": "Apartment",
-      "beds": 0,
-      "baths": 1,
-      "sqft": null,
-      "rent": 2940,
-      "daysOnMarket": 959,
-      "listedDate": "2024-04-15",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "800-Madison-St,-Hoboken,-NJ-07030",
-      "address": "800 Madison St, Hoboken, NJ 07030",
-      "street": "800 Madison St",
-      "unit": null,
-      "zip": "07030",
-      "lat": 40.74792,
-      "lng": -74.03668,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 739,
-      "rent": 3715,
-      "daysOnMarket": 948,
-      "listedDate": "2024-04-26",
-      "yearBuilt": 2008,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "830-Madison-St,-Unit-890,-Hoboken,-NJ-07030",
-      "address": "830 Madison St, Unit 890, Hoboken, NJ 07030",
-      "street": "830 Madison St",
-      "unit": "Unit 890",
-      "zip": "07030",
-      "lat": 40.748516,
-      "lng": -74.036453,
-      "type": "Apartment",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1040,
-      "rent": 5690,
-      "daysOnMarket": 843,
-      "listedDate": "2024-08-09",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "71-Garden-St,-Hoboken,-NJ-07030",
-      "address": "71 Garden St, Hoboken, NJ 07030",
-      "street": "71 Garden St",
-      "unit": null,
-      "zip": "07030",
-      "lat": 40.736748,
-      "lng": -74.032766,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 660,
-      "rent": 2755,
-      "daysOnMarket": 959,
-      "listedDate": "2024-04-15",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Nightlife & dining"
-    },
-    {
-      "id": "824-Monroe-St,-Unit-1240952P,-Hoboken,-NJ-07030",
-      "address": "824 Monroe St, Unit 1240952P, Hoboken, NJ 07030",
-      "street": "824 Monroe St",
-      "unit": "Unit 1240952P",
-      "zip": "07030",
-      "lat": 40.748737,
-      "lng": -74.037933,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "rent": 4176,
-      "daysOnMarket": 445,
-      "listedDate": "2025-09-11",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "77-Park-Ave,-Hoboken,-NJ-07030",
-      "address": "77 Park Ave, Hoboken, NJ 07030",
-      "street": "77 Park Ave",
-      "unit": null,
-      "zip": "07030",
-      "lat": 40.736439,
-      "lng": -74.033532,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 803,
-      "rent": 4146,
-      "daysOnMarket": 335,
-      "listedDate": "2025-12-30",
-      "yearBuilt": 2000,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Nightlife & dining"
-    },
-    {
-      "id": "1131-Washington-St,-Hoboken,-NJ-07030",
-      "address": "1131 Washington St, Hoboken, NJ 07030",
-      "street": "1131 Washington St",
-      "unit": null,
-      "zip": "07030",
-      "lat": 40.75091,
-      "lng": -74.026381,
-      "type": "Apartment",
-      "beds": 3,
-      "baths": 1,
-      "sqft": 1200,
-      "rent": 4750,
-      "daysOnMarket": 221,
-      "listedDate": "2026-04-23",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "1024-Adams-St,-Apt-200,-Hoboken,-NJ-07030",
-      "address": "1024 Adams St, Apt 200, Hoboken, NJ 07030",
-      "street": "1024 Adams St",
-      "unit": "Apt 200",
-      "zip": "07030",
-      "lat": 40.750654,
-      "lng": -74.033781,
-      "type": "Multi-Family",
-      "beds": 5,
-      "baths": 5,
-      "sqft": 3460,
-      "rent": 17500,
-      "daysOnMarket": 137,
-      "listedDate": "2026-07-16",
-      "yearBuilt": null,
-      "office": "CORCORAN SAWYER SMITH",
-      "officePhone": "2014207393",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "936-Willow-Ave,-Apt-3,-Hoboken,-NJ-07030",
-      "address": "936 Willow Ave, Apt 3, Hoboken, NJ 07030",
-      "street": "936 Willow Ave",
-      "unit": "Apt 3",
-      "zip": "07030",
-      "lat": 40.748959,
-      "lng": -74.03141,
-      "type": "Single Family",
-      "beds": 2,
-      "baths": 1,
-      "sqft": 780,
-      "rent": 3000,
-      "daysOnMarket": 129,
-      "listedDate": "2026-07-24",
-      "yearBuilt": null,
-      "office": "CORCORAN SAWYER SMITH",
-      "officePhone": "2014207393",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "824-Madison-St,-Unit-1587125P,-Hoboken,-NJ-07030",
-      "address": "824 Madison St, Unit 1587125P, Hoboken, NJ 07030",
-      "street": "824 Madison St",
-      "unit": "Unit 1587125P",
-      "zip": "07030",
-      "lat": 40.748634,
-      "lng": -74.036522,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 742,
-      "rent": 4073,
-      "daysOnMarket": 132,
-      "listedDate": "2026-07-21",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "82-Clinton-St,-Apt-2B,-Hoboken,-NJ-07030",
-      "address": "82 Clinton St, Apt 2B, Hoboken, NJ 07030",
-      "street": "82 Clinton St",
-      "unit": "Apt 2B",
-      "zip": "07030",
-      "lat": 40.737623,
-      "lng": -74.035999,
-      "type": "Condo",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1150,
-      "rent": 4700,
-      "daysOnMarket": 119,
-      "listedDate": "2026-08-03",
-      "yearBuilt": null,
-      "office": "CORCORAN SAWYER SMITH",
-      "officePhone": "2014207393",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "700-1st-St,-Unit-16PA,-Hoboken,-NJ-07030",
-      "address": "700 1st St, Unit 16PA, Hoboken, NJ 07030",
-      "street": "700 1st St",
-      "unit": "Unit 16PA",
-      "zip": "07030",
-      "lat": 40.739671,
-      "lng": -74.042401,
-      "type": "Multi-Family",
-      "beds": 3,
-      "baths": 2.5,
-      "sqft": 2372,
-      "rent": 9500,
-      "daysOnMarket": 102,
-      "listedDate": "2026-08-20",
-      "yearBuilt": null,
-      "office": "COMPASS NEW JERSEY, LLC",
-      "officePhone": "2016274947",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "1131-Washington-St,-Apt-2,-Hoboken,-NJ-07030",
-      "address": "1131 Washington St, Apt 2, Hoboken, NJ 07030",
-      "street": "1131 Washington St",
-      "unit": "Apt 2",
-      "zip": "07030",
-      "lat": 40.750926,
-      "lng": -74.026405,
-      "type": "Multi-Family",
-      "beds": 3,
-      "baths": 1,
-      "sqft": 1250,
-      "rent": 4500,
-      "daysOnMarket": 101,
-      "listedDate": "2026-08-21",
-      "yearBuilt": null,
-      "office": "CORCORAN SAWYER SMITH",
-      "officePhone": "2014207393",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "251-14th-St,-Unit-201,-Hoboken,-NJ-07030",
-      "address": "251 14th St, Unit 201, Hoboken, NJ 07030",
-      "street": "251 14th St",
-      "unit": "Unit 201",
-      "zip": "07030",
-      "lat": 40.753559,
-      "lng": -74.028999,
-      "type": "Multi-Family",
-      "beds": 3,
-      "baths": 2,
-      "sqft": 1567,
-      "rent": 7995,
-      "daysOnMarket": 89,
-      "listedDate": "2026-09-02",
-      "yearBuilt": null,
-      "office": "Coldwell Banker Realty - Hoboken  Office",
-      "officePhone": "2017983300",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "84-Adams-St,-Apt-4H,-Hoboken,-NJ-07030",
-      "address": "84 Adams St, Apt 4H, Hoboken, NJ 07030",
-      "street": "84 Adams St",
-      "unit": "Apt 4H",
-      "zip": "07030",
-      "lat": 40.738097,
-      "lng": -74.037811,
-      "type": "Condo",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1013,
-      "rent": 4800,
-      "daysOnMarket": 87,
-      "listedDate": "2026-09-04",
-      "yearBuilt": null,
-      "office": "C3 - COE10 - New Jersey",
-      "officePhone": "8622082287",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "1331-Grand-St,-Apt-508,-Hoboken,-NJ-07030",
-      "address": "1331 Grand St, Apt 508, Hoboken, NJ 07030",
-      "street": "1331 Grand St",
-      "unit": "Apt 508",
-      "zip": "07030",
-      "lat": 40.753765,
-      "lng": -74.031204,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "rent": 3600,
-      "daysOnMarket": 81,
-      "listedDate": "2026-09-10",
-      "yearBuilt": null,
-      "office": "H PROPERTY BROKERS",
-      "officePhone": "2014740500",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "727-Adams-St,-Apt-202,-Hoboken,-NJ-07030",
-      "address": "727 Adams St, Apt 202, Hoboken, NJ 07030",
-      "street": "727 Adams St",
-      "unit": "Apt 202",
-      "zip": "07030",
-      "lat": 40.746925,
-      "lng": -74.034538,
-      "type": "Multi-Family",
-      "beds": 4,
-      "baths": 3,
-      "sqft": 1794,
-      "rent": 11900,
-      "daysOnMarket": 80,
-      "listedDate": "2026-09-11",
-      "yearBuilt": null,
-      "office": "Coldwell Banker Realty - Hoboken  Office",
-      "officePhone": "2017983300",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "72-Park-Ave,-Apt-3B,-Hoboken,-NJ-07030",
-      "address": "72 Park Ave, Apt 3B, Hoboken, NJ 07030",
-      "street": "72 Park Ave",
-      "unit": "Apt 3B",
-      "zip": "07030",
-      "lat": 40.736876,
-      "lng": -74.034101,
-      "type": "Apartment",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1235,
-      "rent": 5500,
-      "daysOnMarket": 77,
-      "listedDate": "2026-09-14",
-      "yearBuilt": null,
-      "office": "Exp Realty Llc",
-      "officePhone": "8662016210",
-      "vibe": "Nightlife & dining"
-    },
-    {
-      "id": "332-Jefferson-St,-Hoboken,-NJ-07030",
-      "address": "332 Jefferson St, Hoboken, NJ 07030",
-      "street": "332 Jefferson St",
-      "unit": null,
-      "zip": "07030",
-      "lat": 40.742171,
-      "lng": -74.037862,
-      "type": "Apartment",
-      "beds": 2,
-      "baths": 1,
-      "sqft": 1000,
-      "rent": 3700,
-      "daysOnMarket": 696,
-      "listedDate": "2025-01-03",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "800-Jackson-St,-Apt-605,-Hoboken,-NJ-07030",
-      "address": "800 Jackson St, Apt 605, Hoboken, NJ 07030",
-      "street": "800 Jackson St",
-      "unit": "Apt 605",
-      "zip": "07030",
-      "lat": 40.748765,
-      "lng": -74.038358,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 800,
-      "rent": 3750,
-      "daysOnMarket": 65,
-      "listedDate": "2026-09-26",
-      "yearBuilt": null,
-      "office": "Brown Harris Stevens",
-      "officePhone": "2129069200",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "94-Clinton-St,-Apt-4A,-Hoboken,-NJ-07030",
-      "address": "94 Clinton St, Apt 4A, Hoboken, NJ 07030",
-      "street": "94 Clinton St",
-      "unit": "Apt 4A",
-      "zip": "07030",
-      "lat": 40.738167,
-      "lng": -74.035755,
-      "type": "Multi-Family",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1259,
-      "rent": 5500,
-      "daysOnMarket": 69,
-      "listedDate": "2026-09-22",
-      "yearBuilt": null,
-      "office": "Keller Williams City Life Realty",
-      "officePhone": "2016598600",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "216-Madison-St,-Unit-3L,-Hoboken,-NJ-07030",
-      "address": "216 Madison St, Unit 3L, Hoboken, NJ 07030",
-      "street": "216 Madison St",
-      "unit": "Unit 3L",
-      "zip": "07030",
-      "lat": 40.740875,
-      "lng": -74.038818,
-      "type": "Apartment",
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "rent": 3350,
-      "daysOnMarket": 67,
-      "listedDate": "2026-09-24",
-      "yearBuilt": null,
-      "office": "Nest Seekers Hoboken",
-      "officePhone": "2014207225",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "1400-Hudson-St,-Apt-424,-Hoboken,-NJ-07030",
-      "address": "1400 Hudson St, Apt 424, Hoboken, NJ 07030",
-      "street": "1400 Hudson St",
-      "unit": "Apt 424",
-      "zip": "07030",
-      "lat": 40.75392,
-      "lng": -74.025087,
-      "type": "Multi-Family",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 634,
-      "rent": 3850,
-      "daysOnMarket": 61,
-      "listedDate": "2026-09-30",
-      "yearBuilt": null,
-      "office": "COMPASS NEW JERSEY, LLC",
-      "officePhone": "2016274947",
-      "vibe": "Quiet & residential"
-    },
-    {
-      "id": "404-Madison-St,-Unit-2R,-Hoboken,-NJ-07030",
-      "address": "404 Madison St, Unit 2R, Hoboken, NJ 07030",
-      "street": "404 Madison St",
-      "unit": "Unit 2R",
-      "zip": "07030",
-      "lat": 40.742989,
-      "lng": -74.038132,
-      "type": "Multi-Family",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 600,
-      "rent": 2975,
-      "daysOnMarket": 60,
-      "listedDate": "2026-10-01",
-      "yearBuilt": null,
-      "office": "CORCORAN SAWYER SMITH",
-      "officePhone": "2014207393",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "516-Park-Ave,-Apt-6,-Hoboken,-NJ-07030",
-      "address": "516 Park Ave, Apt 6, Hoboken, NJ 07030",
-      "street": "516 Park Ave",
-      "unit": "Apt 6",
-      "zip": "07030",
-      "lat": 40.743343,
-      "lng": -74.032143,
-      "type": "Multi-Family",
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "rent": 2500,
-      "daysOnMarket": 56,
-      "listedDate": "2026-10-05",
-      "yearBuilt": null,
-      "office": "CORCORAN SAWYER SMITH",
-      "officePhone": "2014207393",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "613-Monroe-St,-Apt-4,-Hoboken,-NJ-07030",
-      "address": "613 Monroe St, Apt 4, Hoboken, NJ 07030",
-      "street": "613 Monroe St",
-      "unit": "Apt 4",
-      "zip": "07030",
-      "lat": 40.745557,
-      "lng": -74.037934,
-      "type": "Condo",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1324,
-      "rent": 4950,
-      "daysOnMarket": 56,
-      "listedDate": "2026-10-05",
-      "yearBuilt": null,
-      "office": "COMPASS NEW JERSEY, LLC",
-      "officePhone": "2016274947",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "38-Jackson-St,-Apt-515,-Hoboken,-NJ-07030",
-      "address": "38 Jackson St, Apt 515, Hoboken, NJ 07030",
-      "street": "38 Jackson St",
-      "unit": "Apt 515",
-      "zip": "07030",
-      "lat": 40.736629,
-      "lng": -74.042007,
-      "type": "Condo",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 791,
-      "rent": 4500,
-      "daysOnMarket": 56,
-      "listedDate": "2026-10-05",
-      "yearBuilt": null,
-      "office": "EXP Realty, LLC",
-      "officePhone": "6105174117",
-      "vibe": "Family-friendly"
-    },
-    {
-      "id": "423-Jefferson-St,-Apt-6,-Hoboken,-NJ-07030",
-      "address": "423 Jefferson St, Apt 6, Hoboken, NJ 07030",
-      "street": "423 Jefferson St",
-      "unit": "Apt 6",
-      "zip": "07030",
-      "lat": 40.743332,
-      "lng": -74.036489,
-      "type": "Townhouse",
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "rent": 3000,
-      "daysOnMarket": 9,
-      "listedDate": "2026-11-20",
-      "yearBuilt": null,
-      "office": null,
-      "officePhone": null,
-      "vibe": "Family-friendly"
     },
     {
       "id": "216-Jefferson-St,-Apt-2,-Hoboken,-NJ-07030",
@@ -2521,6 +2771,8 @@
       "yearBuilt": null,
       "office": "Nest Seekers Hoboken",
       "officePhone": "2014207225",
+      "website": null,
+      "agentWebsite": "https://www.nestseekers.com/agent/priscila-santana",
       "vibe": "Family-friendly"
     },
     {
@@ -2541,6 +2793,8 @@
       "yearBuilt": null,
       "office": "Nest Seekers Hoboken",
       "officePhone": "2014207225",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Nightlife & dining"
     },
     {
@@ -2561,6 +2815,8 @@
       "yearBuilt": null,
       "office": "Keller Williams City Views",
       "officePhone": "2015928900",
+      "website": "www.kellerwilliamsfortlee.com",
+      "agentWebsite": "www.luxurylivingbymh.com",
       "vibe": "Family-friendly"
     },
     {
@@ -2581,6 +2837,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "http://www.libertyrealty.com",
       "vibe": "Quiet & residential"
     },
     {
@@ -2601,6 +2859,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2014207393",
+      "website": "https://www.corcoran.com/corcoran-sawyer-smith/26",
+      "agentWebsite": "https://www.jalinosproperties.com/",
       "vibe": "Family-friendly"
     },
     {
@@ -2621,6 +2881,8 @@
       "yearBuilt": null,
       "office": "CORCORAN SAWYER SMITH",
       "officePhone": "2016538000",
+      "website": null,
+      "agentWebsite": null,
       "vibe": "Nightlife & dining"
     }
   ]

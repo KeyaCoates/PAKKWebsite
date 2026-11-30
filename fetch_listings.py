@@ -81,6 +81,8 @@ def simplify(raw):
         "yearBuilt": raw.get("yearBuilt"),
         "office": office.get("name"),
         "officePhone": office.get("phone"),
+        "website": office.get("website"),
+        "agentWebsite": (raw.get("listingAgent") or {}).get("website"),
         "vibe": nearest_vibe(raw.get("latitude"), raw.get("longitude")),
     }
 

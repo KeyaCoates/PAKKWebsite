@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="styles.css">
 <style>
   /* Added for real listings: selected card + details dialog */
-  .match{cursor:pointer}
+  .match{cursor:pointer;display:block}
   .match.is-selected{outline:3px solid #0F766E;outline-offset:-3px}
-  .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  #detail .dphoto{width:100%;height:190px;object-fit:cover;border-radius:12px;margin:0 0 1rem;display:block}
+  #detail .links{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #e5e5e5}
+  #detail .find-link{display:block;text-decoration:none;text-align:center}
   #detail{border:none;border-radius:18px;padding:1.5rem;width:min(92vw,460px);box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit}
   #detail::backdrop{background:rgba(0,0,0,.45)}
   #detail h3{margin:0 0 .25rem}
@@ -176,8 +176,8 @@ function normalize(l, i) {
     hood:l.address, price:l.rent, lat:l.lat, lon:l.lng,
     beds:l.beds, baths:l.baths, sqft:l.sqft, type:l.type, days:l.daysOnMarket,
     listed:l.listedDate, built:l.yearBuilt, office:l.office, phone:l.officePhone,
-    vibes:l.vibe ? [l.vibe] : [],
-    cls:["", "c2", "c3", "c4"][i % 4]
+    site:l.website, agentSite:l.agentWebsite,
+    vibes:l.vibe ? [l.vibe] : []
   };
 }
 
@@ -192,11 +192,6 @@ const loaded = fetch("listings.json")
   .catch(() => {
     loadError = "Could not load listings.json. Run fetch_listings.py, commit the file, and open the site through GitHub Pages (not by double-clicking index.html).";
   });
-
-// Optional photos: photos.json maps a listing id to an image path (or a list of paths)
-let photos = {};
-const photosLoaded = fetch("photos.json").then(r => r.ok ? r.json() : {}).then(p => { photos = p || {}; }).catch(() => {});
-const photoFor = id => { const p = photos[id]; return Array.isArray(p) ? (p[0] || "") : (p || ""); };
 
 const prefs = {loc:"07030", destZip:"", area:HOBOKEN, dest:MIDTOWN, mode:"drive", maxMin:45, budget:4000, vibe:"", other:""};
 
@@ -287,7 +282,6 @@ function render() {
 
   $("#list").innerHTML = empty ? `<div class="empty">${esc(empty)}</div>` : shown.map(h => `
     <article class="match${h.id === selectedId ? " is-selected" : ""}" data-id="${esc(h.id)}">
-      <div class="photo ${h.cls}">${photoFor(h.id) ? `<img src="${esc(photoFor(h.id))}" alt="${esc(h.name)} exterior" onerror="this.remove()">` : ""}</div>
       <div class="info">
         <div class="row"><h3>${esc(h.name)}</h3><span class="price">$${h.price.toLocaleString()}</span></div>
         <div class="hood">${esc(h.hood)}</div>
@@ -331,8 +325,10 @@ function openDetail(id) {
     h.office ? ["Listed by", h.office] : null
   ].filter(Boolean);
   const tel = String(h.phone || "").replace(/\D/g, "");
+  const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  const searchUrl = "https://www.google.com/search?q=" + encodeURIComponent(h.hood + " for rent");
+  const siteUrl = safeUrl(h.site), agentUrl = safeUrl(h.agentSite);
   $("#detailBody").innerHTML = `
-    ${photoFor(id) ? `<img class="dphoto" src="${esc(photoFor(id))}" alt="${esc(h.name)} exterior" onerror="this.remove()">` : ""}
     <h3 id="detailTitle">${esc(h.name)}</h3>
     <p class="addr">${esc(h.hood)}</p>
     <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -340,6 +336,11 @@ function openDetail(id) {
       ${tel ? `<a class="btn-primary call-link" href="tel:${esc(tel)}">Call ${esc(phoneText(h.phone))} to request a tour</a>` : ""}
       <button class="btn-solid" type="button" id="detailSelect">${sel ? "Selected ✓" : "Select home"}</button>
       <button class="btn-ghost" type="button" id="detailClose">Close</button>
+    </div>
+    <div class="links">
+      <a class="btn-ghost find-link" href="${esc(searchUrl)}" target="_blank" rel="noopener">Search for this listing (photos &amp; more) ↗</a>
+      ${agentUrl ? `<a class="btn-ghost find-link" href="${esc(agentUrl)}" target="_blank" rel="noopener">Listing agent's website ↗</a>` : ""}
+      ${siteUrl ? `<a class="btn-ghost find-link" href="${esc(siteUrl)}" target="_blank" rel="noopener">Listing office website ↗</a>` : ""}
     </div>
     <p class="note">Listing data from RentCast. Confirm details with the listing office.</p>`;
   $("#detailSelect").addEventListener("click", () => toggleSelect(id));
@@ -408,7 +409,7 @@ $("#prefsForm").addEventListener("submit", async e => {
 });
 
 render();
-Promise.all([loaded, photosLoaded]).then(render);
+loaded.then(render);
 </script>
 </body>
 </html>
