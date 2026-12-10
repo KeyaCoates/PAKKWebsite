@@ -7,21 +7,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  /* Added for real listings: selected card + details dialog */
+  /* Added for real listings, deeper vibes, and the community database */
   .match{cursor:pointer;display:block}
   .match.is-selected{outline:3px solid #0F766E;outline-offset:-3px}
-  #detail .links{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #e5e5e5}
-  #detail .find-link{display:block;text-decoration:none;text-align:center}
-  #detail{border:none;border-radius:18px;padding:1.5rem;width:min(92vw,460px);box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit}
-  #detail::backdrop{background:rgba(0,0,0,.45)}
-  #detail h3{margin:0 0 .25rem}
+  .how{margin:.75rem 0 1rem;padding:.8rem 1.1rem;border-radius:14px;background:rgba(15,118,110,.08);font-size:.92rem;line-height:1.5}
+  .how summary{cursor:pointer;font-weight:700}
+  .how ul{margin:.6rem 0;padding-left:1.1rem}
+  .how p{margin:.5rem 0 0}
+  #detail,#addDlg{border:none;border-radius:18px;padding:1.5rem;width:min(94vw,560px);max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit}
+  #detail::backdrop,#addDlg::backdrop{background:rgba(0,0,0,.45)}
+  #detail h3,#addDlg h3{margin:0 0 .25rem}
+  #detail h4{margin:1.3rem 0 .4rem;font-size:1rem}
   #detail .addr{color:#666;margin:0}
   #detail dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:1.1rem 0}
   #detail dt{color:#666}
   #detail dd{margin:0;font-weight:600}
   #detail .dlg-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
   #detail .call-link{display:inline-block;text-decoration:none;text-align:center}
-  #detail .note{font-size:.85rem;color:#666;margin:.9rem 0 0}
+  #detail .note{font-size:.82rem;color:#666;margin:.7rem 0 0;line-height:1.45}
+  #detail .desc{margin:.8rem 0 0;padding:.7rem .9rem;background:#f4f4f2;border-radius:12px;font-size:.95rem}
+  .vb{display:grid;grid-template-columns:150px 1fr 34px;gap:.6rem;align-items:center;font-size:.88rem;margin:.3rem 0}
+  .vb .bar{height:8px;border-radius:99px;background:#e6e6e6;overflow:hidden}
+  .vb .bar i{display:block;height:100%;background:#7bb7b1}
+  .vb.top .bar i{background:#0F766E}
+  .vb b{text-align:right}
+  .facts{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.2rem;font-size:.9rem;margin:.4rem 0}
+  .facts b{text-align:right}
+  #detail .links{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #e5e5e5}
+  #detail .find-link{display:block;text-decoration:none;text-align:center}
+  #addDlg .hint{color:#666;font-size:.9rem;margin:.2rem 0 1rem}
+  #addDlg .pf{display:flex;flex-direction:column;gap:.25rem;margin:0 0 .8rem;border:0;padding:0}
+  #addDlg .pf label,#addDlg .pf legend{font-weight:600;font-size:.88rem}
+  #addDlg input:not([type=checkbox]),#addDlg select,#addDlg textarea{font:inherit;padding:.6rem .7rem;border:1px solid #d4d4d4;border-radius:10px;width:100%}
+  #addDlg .two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  #addDlg .checks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.3rem}
+  #addDlg .checks label{font-weight:500;display:flex;align-items:center;gap:.35rem}
+  #addDlg .consent{display:flex;gap:.5rem;align-items:flex-start;font-size:.85rem;color:#555}
+  #addDlg .dlg-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+  #addDlg .msg{min-height:1.3em;margin:.4rem 0 0;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -100,15 +123,30 @@
     <div class="field"><label>Commute</label><strong id="v-commute"></strong></div>
     <div class="field"><label>Vibe</label><strong id="v-vibe"></strong></div>
     <button class="btn-edit" type="button" id="editPrefs">Edit preferences</button>
+    <button class="btn-edit" type="button" id="addListingBtn">Add a listing</button>
   </div>
+
+  <details class="how">
+    <summary>How vibes work</summary>
+    <p>Every home gets a 0&ndash;100 score for each vibe, based on real places mapped within about a 10-minute walk (800 m):</p>
+    <ul>
+      <li><b>Walkable &amp; lively:</b> cafes, restaurants, grocery stores, pharmacies, and transit stops.</li>
+      <li><b>Nightlife &amp; dining:</b> bars, pubs, clubs, and restaurants.</li>
+      <li><b>Green &amp; outdoorsy:</b> parks, gardens, playgrounds, gyms, and sports fields.</li>
+      <li><b>Family-friendly:</b> schools, playgrounds, parks, libraries, clinics, and pharmacies.</li>
+      <li><b>Quiet &amp; residential:</b> fewer bars and restaurants nearby. This is a proxy, not a noise measurement.</li>
+    </ul>
+    <p>Scores compare each home with the other listings in our data. A score of 80 means its surroundings rank above about 80% of them. Community-posted homes are tagged by the person who posted them. Safety information shows nearby services only. It is not a crime rating.</p>
+  </details>
 
   <div class="layout">
     <div class="list" id="list"></div>
     <aside class="why">
       <h4>Why these match</h4>
-      <p class="lead">Your top homes share the three things you care about most.</p>
+      <p class="lead">Your top homes share the things you care about most.</p>
       <div class="item"><b>Under budget</b><span id="w-budget"></span></div>
       <div class="item"><b>Easy commute</b><span id="w-commute"></span></div>
+      <div class="item"><b>Vibe fit</b><span id="w-vibe"></span></div>
       <div class="item"><b>Fresh listings</b><span id="w-fresh"></span></div>
     </aside>
   </div>
@@ -149,7 +187,49 @@
 <!-- Listing details -->
 <dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
 
+<!-- Add a listing (saved to the community database) -->
+<dialog id="addDlg" aria-labelledby="addTitle">
+  <form id="addForm" novalidate>
+    <h3 id="addTitle">Add a listing</h3>
+    <p class="hint">Know a place that's for rent? Add it. New listings are reviewed before they appear. The contact field is shown publicly once a listing is approved.</p>
+    <div class="pf"><label for="a-address">Full address</label><input id="a-address" placeholder="123 Main St, Hoboken, NJ 07030" maxlength="200"></div>
+    <div class="two">
+      <div class="pf"><label for="a-rent">Rent ($/month)</label><input id="a-rent" type="number" min="300" max="20000" inputmode="numeric"></div>
+      <div class="pf"><label for="a-beds">Bedrooms (0 = studio)</label><input id="a-beds" type="number" min="0" max="10" inputmode="numeric"></div>
+    </div>
+    <div class="two">
+      <div class="pf"><label for="a-baths">Bathrooms</label><input id="a-baths" type="number" min="0" max="10" step="0.5" inputmode="decimal"></div>
+      <div class="pf"><label for="a-sqft">Square feet (optional)</label><input id="a-sqft" type="number" min="50" max="20000" inputmode="numeric"></div>
+    </div>
+    <div class="pf"><label for="a-type">Type</label>
+      <select id="a-type"><option value="">Choose one</option><option>Apartment</option><option>Condo</option><option>Townhouse</option><option>Single Family</option><option>Room</option></select></div>
+    <fieldset class="pf"><legend>Vibes that fit this neighborhood (pick 1 to 3)</legend>
+      <div class="checks">
+        <label><input type="checkbox" name="avibe" value="Walkable &amp; lively"> Walkable &amp; lively</label>
+        <label><input type="checkbox" name="avibe" value="Quiet &amp; residential"> Quiet &amp; residential</label>
+        <label><input type="checkbox" name="avibe" value="Nightlife &amp; dining"> Nightlife &amp; dining</label>
+        <label><input type="checkbox" name="avibe" value="Green &amp; outdoorsy"> Green &amp; outdoorsy</label>
+        <label><input type="checkbox" name="avibe" value="Family-friendly"> Family-friendly</label>
+      </div>
+    </fieldset>
+    <div class="pf"><label for="a-desc">Description (optional)</label><textarea id="a-desc" rows="3" maxlength="400"></textarea></div>
+    <div class="pf"><label for="a-contact">Public contact (optional)</label><input id="a-contact" maxlength="120" placeholder="Email or phone renters can use"></div>
+    <input id="a-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <label class="consent"><input type="checkbox" id="a-consent"> <span>I have the right to post this listing, and I understand it will be public once approved.</span></label>
+    <p class="msg" id="a-msg" role="status"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn-ghost" id="a-cancel">Close</button>
+      <button type="submit" class="btn-primary" id="a-submit">Submit listing</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
+// ---------------------------------------------------------------- Configuration
+// Community database (Supabase). Leave both empty until you finish the setup steps; the site works without it.
+const SUPABASE_URL = "https://pekoavzqozegasgczjcj.supabase.co";   // e.g. "https://abcdxyz.supabase.co"
+const SUPABASE_KEY = "sb_publishable_GlU0MsjT7kIIplpIZXpEIA_ecQT6MI_";   // the PUBLIC "anon" or "publishable" key (safe to put in the page)
+
 const MIDTOWN = {name:"Midtown Manhattan", lat:40.7484, lon:-73.9878};
 const HOBOKEN = {name:"Hoboken, NJ 07030", lat:40.7440, lon:-74.0324};
 
@@ -160,32 +240,33 @@ const MODES = {
   train:{label:"Train", phrase:"by PATH train", mph:22, fixed:14}
 };
 
-// Real listings are loaded from listings.json (created by fetch_listings.py)
-const MAX_SHOWN = 30;
+const MAX_SHOWN = 30;      // cards shown at once
+const MIN_MATCH = 50;      // when a vibe is chosen, hide homes scoring below this (0-100)
 const SEL_KEY = "pakk.selectedHome";
-let homes = [];
-let updated = "";
-let loadError = "";
-let selectedId = null;
+const VIBE_LIST = ["Walkable & lively", "Quiet & residential", "Nightlife & dining", "Green & outdoorsy", "Family-friendly"];
+
+let homes = [], rentHomes = [], communityHomes = [];
+let updated = "", loadError = "", dbStatus = "off", selectedId = null;
 try { selectedId = localStorage.getItem(SEL_KEY); } catch (e) {}
 
-function normalize(l, i) {
+// ---------------------------------------------------------------- Data: RentCast listings.json
+function normalize(l) {
   return {
-    id:l.id,
+    id:l.id, source:"rentcast",
     name:l.street ? l.street + (l.unit ? ", " + l.unit : "") : l.address,
-    hood:l.address, price:l.rent, lat:l.lat, lon:l.lng,
+    hood:l.address, city:l.city, price:l.rent, lat:l.lat, lon:l.lng,
     beds:l.beds, baths:l.baths, sqft:l.sqft, type:l.type, days:l.daysOnMarket,
     listed:l.listedDate, built:l.yearBuilt, office:l.office, phone:l.officePhone,
     site:l.website, agentSite:l.agentWebsite,
-    vibes:l.vibe ? [l.vibe] : []
+    vibes:l.vibe ? [l.vibe] : [], vibeScores:l.vibeScores || null,
+    community:l.community || null, safety:l.safety || null
   };
 }
-
-const loaded = fetch("listings.json")
+const rentLoaded = fetch("listings.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     updated = (d.updated || "").slice(0, 10);
-    homes = (d.listings || [])
+    rentHomes = (d.listings || [])
       .filter(l => l.id && l.rent && typeof l.lat === "number" && typeof l.lng === "number")
       .map(normalize);
   })
@@ -193,6 +274,40 @@ const loaded = fetch("listings.json")
     loadError = "Could not load listings.json. Run fetch_listings.py, commit the file, and open the site through GitHub Pages (not by double-clicking index.html).";
   });
 
+// ---------------------------------------------------------------- Data: community database (Supabase)
+const dbOn = () => !!(SUPABASE_URL && SUPABASE_KEY);
+const dbTable = () => SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/user_listings";
+const dbHeaders = () => {
+  const h = {apikey:SUPABASE_KEY, "Content-Type":"application/json"};
+  if (SUPABASE_KEY.startsWith("eyJ")) h.Authorization = "Bearer " + SUPABASE_KEY;
+  return h;
+};
+function normalizeUser(r) {
+  const created = r.created_at ? new Date(r.created_at) : null;
+  return {
+    id:"u-" + r.id, source:"user",
+    name:String(r.address || "").split(",")[0] || r.address, hood:r.address,
+    city:String(r.address || "").split(",")[1] ? String(r.address).split(",")[1].trim() : "",
+    price:r.rent, lat:r.lat, lon:r.lng, beds:r.beds, baths:r.baths, sqft:r.sqft, type:r.property_type,
+    days:created ? Math.max(0, Math.floor((Date.now() - created) / 864e5)) : null,
+    listed:r.created_at ? String(r.created_at).slice(0, 10) : null,
+    vibes:Array.isArray(r.vibes) ? r.vibes : [], vibeScores:null, community:null, safety:null,
+    desc:r.description, contact:r.contact
+  };
+}
+if (dbOn()) dbStatus = "loading";
+const communityLoaded = !dbOn() ? Promise.resolve() :
+  fetch(dbTable() + "?approved=eq.true&select=*&order=created_at.desc&limit=200", {headers:dbHeaders()})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(rows => {
+      communityHomes = rows.map(normalizeUser).filter(h => typeof h.price === "number" && typeof h.lat === "number" && typeof h.lon === "number");
+      dbStatus = "ok";
+    })
+    .catch(() => { dbStatus = "error"; });
+
+const loaded = Promise.all([rentLoaded, communityLoaded]).then(() => { homes = rentHomes.concat(communityHomes); });
+
+// ---------------------------------------------------------------- Helpers
 const prefs = {loc:"07030", destZip:"", area:HOBOKEN, dest:MIDTOWN, mode:"drive", maxMin:45, budget:4000, vibe:"", other:""};
 
 const $ = s => document.querySelector(s);
@@ -207,6 +322,8 @@ const avg = (list, f) => Math.round(list.reduce((sum, x) => sum + f(x), 0) / lis
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bedLabel = b => b == null ? "—" : b === 0 ? "Studio" : b + " bed";
 const phoneText = p => { const d = String(p || "").replace(/\D/g, ""); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : (p || ""); };
+const distText = m => m == null ? "none mapped nearby" :
+  (m < 1000 ? Math.round(m / 10) * 10 + " m" : (m / 1609.34).toFixed(1) + " mi") + ` (about ${Math.max(1, Math.round(m / 80))} min walk)`;
 
 // Straight-line distance in miles (haversine)
 function miles(a, b) {
@@ -219,6 +336,19 @@ function miles(a, b) {
 function commuteMin(home, dest, mode) {
   const m = MODES[mode];
   return Math.round(miles(home, dest) * 1.3 / m.mph * 60 + m.fixed);
+}
+
+// How well a home fits a vibe, 0-100
+function vibeMatch(h, vibe) {
+  if (h.vibeScores && typeof h.vibeScores[vibe] === "number") return Math.round(h.vibeScores[vibe]);
+  return h.vibes.includes(vibe) ? 100 : 0;
+}
+function topVibe(h) {
+  if (h.vibeScores) {
+    const best = VIBE_LIST.filter(v => typeof h.vibeScores[v] === "number").sort((a, b) => h.vibeScores[b] - h.vibeScores[a])[0];
+    if (best) return best;
+  }
+  return h.vibes[0] || "";
 }
 
 // ZIP lookup via the free zippopotam.us API
@@ -251,18 +381,41 @@ document.querySelectorAll(".vibe-select").forEach(sel => {
   });
 });
 
+// ---------------------------------------------------------------- Matches screen
+function cardTags(h, vibe) {
+  const t = [];
+  if (vibe) t.push(`Vibe match ${h.match}%`);
+  else if (topVibe(h)) t.push(`Best for: ${topVibe(h)}`);
+  if (h.source === "user") t.push("Community-posted");
+  const c = h.community;
+  if (c) {
+    t.push(`${c.cafes + c.restaurants} cafes & restaurants nearby`);
+    if (c.parks) t.push(`${c.parks} park${c.parks === 1 ? "" : "s"} nearby`);
+  }
+  if (h.type) t.push(h.type);
+  if (h.sqft) t.push(h.sqft.toLocaleString() + " sq ft");
+  if (h.days != null) t.push(h.days + (h.days === 1 ? " day" : " days") + " on market");
+  return t.slice(0, 6);
+}
+
 function render() {
   const {area, dest, mode, maxMin, budget} = prefs;
   const m = MODES[mode];
   const vibe = prefs.vibe && prefs.vibe !== "other" ? prefs.vibe : null; // custom vibes don't filter
   const nearby = homes.filter(h => miles(h, area) <= 5)
-    .map(h => ({...h, min: commuteMin(h, dest, mode), under: budget - h.price}));
-  const fits = nearby.filter(h => h.min <= maxMin && h.under >= 0 && (!vibe || h.vibes.includes(vibe)))
-    .sort((a, b) => a.min - b.min);
+    .map(h => ({...h, min: commuteMin(h, dest, mode), under: budget - h.price, match: vibe ? vibeMatch(h, vibe) : null}));
+  const fits = nearby.filter(h => h.min <= maxMin && h.under >= 0 && (!vibe || h.match >= MIN_MATCH))
+    .sort((a, b) => vibe ? (b.match - a.match || a.min - b.min) : a.min - b.min);
   const shown = fits.slice(0, MAX_SHOWN);
 
-  $("#areaNote").textContent = `Showing real listings near ${area.name}. Commute times are estimated ${m.phrase} to ${dest.name}.` +
-    (fits.length > MAX_SHOWN ? ` Showing the ${MAX_SHOWN} shortest commutes.` : "") + (updated ? ` Listings updated ${updated}.` : "");
+  let note = `Showing homes near ${area.name}. Commute times are estimated ${m.phrase} to ${dest.name}.`;
+  if (vibe) note += ` Ranked by ${vibe} match.`;
+  if (fits.length > MAX_SHOWN) note += ` Showing the top ${MAX_SHOWN}.`;
+  if (homes.length) note += ` Our database has ${homes.length} listings (${rentHomes.length} from RentCast` + (communityHomes.length ? `, ${communityHomes.length} community-posted` : "") + ").";
+  if (updated) note += ` Updated ${updated}.`;
+  if (dbStatus === "error") note += " Community listings couldn't be loaded right now.";
+  $("#areaNote").textContent = note;
+
   $("#v-loc").textContent = area.name;
   $("#v-budget").textContent = "Up to $" + budget.toLocaleString();
   $("#v-commute").textContent = `${m.label}, under ${maxMin} min`;
@@ -272,12 +425,13 @@ function render() {
 
   $("#w-budget").textContent = fits.length ? `Average savings of $${avg(fits, h => h.under)}/month` : "No matches yet";
   $("#w-commute").textContent = fits.length ? `Average trip is ${avg(fits, h => h.min)} min ${m.phrase}` : "No matches yet";
+  $("#w-vibe").textContent = !vibe ? "Choose a vibe to rank homes by fit" : fits.length ? `Average ${vibe} match is ${avg(fits, h => h.match)}%` : "No matches yet";
   $("#w-fresh").textContent = fits.length ? `Average listing is ${avg(fits, h => h.days || 0)} days old` : "No matches yet";
 
   let empty = "";
-  if (loadError) empty = loadError;
+  if (!homes.length && loadError) empty = loadError;
   else if (!homes.length) empty = "Loading listings…";
-  else if (!nearby.length) empty = "We only have real listings for Hoboken right now. Try ZIP code 07030.";
+  else if (!nearby.length) empty = "We don't have listings near that ZIP yet. We cover Hoboken and nearby Hudson County towns, so try 07030. You can also add a listing yourself.";
   else if (!fits.length) empty = "No homes fit those limits. Try a longer commute, a higher budget, or a different vibe.";
 
   $("#list").innerHTML = empty ? `<div class="empty">${esc(empty)}</div>` : shown.map(h => `
@@ -290,8 +444,7 @@ function render() {
           <div><b>${bedLabel(h.beds)}</b><span>${esc(h.baths ?? "—")} bath</span></div>
           <div><b>$${h.under}</b><span>Under budget</span></div>
         </div>
-        <div class="tags">${[h.type, h.sqft ? h.sqft.toLocaleString() + " sq ft" : "", h.days != null ? h.days + (h.days === 1 ? " day" : " days") + " on market" : ""]
-          .filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="tags">${cardTags(h, vibe).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="actions">
           <button class="btn-ghost" type="button" data-details="${esc(h.id)}">View Details</button>
           <button class="btn-solid" type="button" data-select="${esc(h.id)}">${h.id === selectedId ? "Selected ✓" : "Select home"}</button>
@@ -300,7 +453,7 @@ function render() {
     </article>`).join("");
 }
 
-// Selecting a home (saved in the browser)
+// ---------------------------------------------------------------- Selecting + details
 function toggleSelect(id) {
   selectedId = selectedId === id ? null : id;
   try { selectedId ? localStorage.setItem(SEL_KEY, selectedId) : localStorage.removeItem(SEL_KEY); } catch (e) {}
@@ -308,7 +461,45 @@ function toggleSelect(id) {
   if ($("#detail").open) openDetail(id);
 }
 
-// Listing details dialog
+const COUNT_LABELS = [["cafes","Cafes"],["restaurants","Restaurants & fast food"],["bars","Bars & pubs"],["grocery","Grocery & convenience"],
+  ["pharmacies","Pharmacies"],["transit","Transit stops"],["parks","Parks & gardens"],["playgrounds","Playgrounds"],
+  ["sports","Gyms & sports fields"],["schools","Schools"],["libraries","Libraries"],["culture","Arts & culture"]];
+
+function vibeSection(h) {
+  if (h.vibeScores) {
+    const rows = VIBE_LIST.filter(v => typeof h.vibeScores[v] === "number").sort((a, b) => h.vibeScores[b] - h.vibeScores[a]);
+    return `<h4>Vibe breakdown</h4>
+      ${rows.map((v, i) => { const s = Math.max(0, Math.min(100, Math.round(h.vibeScores[v])));
+        return `<div class="vb${i === 0 ? " top" : ""}"><span>${esc(v)}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}</b></div>`; }).join("")}
+      <p class="note">Scores compare this home's surroundings with other listings in our data (0 to 100), using places within about a 10-minute walk.</p>`;
+  }
+  if (h.vibes.length) return `<h4>Vibe</h4><p class="note" style="font-size:.95rem;color:#333">${h.vibes.map(esc).join(", ")}<br><span style="font-size:.82rem;color:#666">Chosen by the person who posted this listing.</span></p>`;
+  return "";
+}
+function communitySection(h) {
+  const c = h.community;
+  if (!c) return "";
+  return `<h4>Around this home (10-minute walk)</h4>
+    <div class="facts">${COUNT_LABELS.map(([k, label]) => `<span>${esc(label)}</span><b>${Number(c[k]) || 0}</b>`).join("")}</div>`;
+}
+function safetySection(h) {
+  const s = h.safety, c = h.community;
+  const city = (h.city || "").trim();
+  const links = [];
+  if (/^hoboken$/i.test(city)) links.push(["Hoboken Police crime statistics ↗", "https://hobokennj.gov/resources/crime-statistics"]);
+  links.push([`Search official crime statistics for ${city || "this area"} ↗`,
+    "https://www.google.com/search?q=" + encodeURIComponent((city ? city + " " : "") + "police crime statistics NJ State Police UCR")]);
+  const facts = s ? `<div class="facts">
+      <span>Nearest police station</span><b>${esc(distText(s.policeM))}</b>
+      <span>Nearest fire station</span><b>${esc(distText(s.fireM))}</b>
+      <span>Nearest hospital</span><b>${esc(distText(s.hospitalM))}</b>
+      ${c ? `<span>Street lights mapped within 400 m</span><b>${Number(c.lamps) || 0}</b>` : ""}
+    </div>` : "";
+  return `<h4>Safety &amp; services</h4>${facts}
+    <p class="note">This is not a crime rating. Block-level crime data isn't publicly available, so check your town's official statistics.${s ? " Station and street light data come from OpenStreetMap and may be incomplete." : ""}</p>
+    <div class="links" style="border-top:0;margin-top:.5rem;padding-top:0">${links.map(([t, u]) => `<a class="btn-ghost find-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`;
+}
+
 function openDetail(id) {
   const h = homes.find(x => x.id === id);
   if (!h) return;
@@ -322,27 +513,35 @@ function openDetail(id) {
     h.built ? ["Year built", h.built] : null,
     h.listed ? ["Listed", h.listed] : null,
     h.days != null ? ["On market", h.days + (h.days === 1 ? " day" : " days")] : null,
-    h.office ? ["Listed by", h.office] : null
+    h.office ? ["Listed by", h.office] : null,
+    h.contact ? ["Contact", h.contact] : null
   ].filter(Boolean);
   const tel = String(h.phone || "").replace(/\D/g, "");
   const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
   const searchUrl = "https://www.google.com/search?q=" + encodeURIComponent(h.hood + " for rent");
   const siteUrl = safeUrl(h.site), agentUrl = safeUrl(h.agentSite);
+  const credit = h.source === "user"
+    ? "Posted by a community member and reviewed before publishing. Details are not verified, so confirm them with the poster."
+    : "Listing data from RentCast." + (h.community ? " Map data © OpenStreetMap contributors." : "") + " Confirm details with the listing office.";
   $("#detailBody").innerHTML = `
     <h3 id="detailTitle">${esc(h.name)}</h3>
     <p class="addr">${esc(h.hood)}</p>
     <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${h.desc ? `<p class="desc">${esc(h.desc)}</p>` : ""}
     <div class="dlg-actions">
       ${tel ? `<a class="btn-primary call-link" href="tel:${esc(tel)}">Call ${esc(phoneText(h.phone))} to request a tour</a>` : ""}
       <button class="btn-solid" type="button" id="detailSelect">${sel ? "Selected ✓" : "Select home"}</button>
       <button class="btn-ghost" type="button" id="detailClose">Close</button>
     </div>
+    ${vibeSection(h)}
+    ${communitySection(h)}
+    ${safetySection(h)}
     <div class="links">
       <a class="btn-ghost find-link" href="${esc(searchUrl)}" target="_blank" rel="noopener">Search for this listing (photos &amp; more) ↗</a>
       ${agentUrl ? `<a class="btn-ghost find-link" href="${esc(agentUrl)}" target="_blank" rel="noopener">Listing agent's website ↗</a>` : ""}
       ${siteUrl ? `<a class="btn-ghost find-link" href="${esc(siteUrl)}" target="_blank" rel="noopener">Listing office website ↗</a>` : ""}
     </div>
-    <p class="note">Listing data from RentCast. Confirm details with the listing office.</p>`;
+    <p class="note">${esc(credit)}</p>`;
   $("#detailSelect").addEventListener("click", () => toggleSelect(id));
   $("#detailClose").addEventListener("click", () => $("#detail").close());
   if (!$("#detail").open) $("#detail").showModal();
@@ -356,6 +555,64 @@ $("#list").addEventListener("click", e => {
   if (card) openDetail(card.dataset.id);
 });
 
+// ---------------------------------------------------------------- Add a listing (community database)
+async function geocode(q) {
+  const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q=" + encodeURIComponent(q));
+  if (!r.ok) throw new Error(r.status);
+  const j = await r.json();
+  return j[0] ? {lat:+j[0].lat, lon:+j[0].lon} : null;
+}
+$("#addListingBtn").addEventListener("click", () => {
+  $("#a-msg").textContent = dbOn() ? "" : "The community database isn't connected yet. Add your Supabase URL and key at the top of the script.";
+  $("#addDlg").showModal();
+});
+$("#a-cancel").addEventListener("click", () => $("#addDlg").close());
+$("#addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#a-msg"), btn = $("#a-submit");
+  if (!dbOn()) { msg.textContent = "The community database isn't connected yet. Add your Supabase URL and key at the top of the script."; return; }
+  if ($("#a-website").value) return; // hidden spam trap: real people leave it empty
+  const address = $("#a-address").value.trim();
+  const rent = parseInt($("#a-rent").value, 10), beds = parseInt($("#a-beds").value, 10), baths = parseFloat($("#a-baths").value);
+  const sqft = $("#a-sqft").value ? parseInt($("#a-sqft").value, 10) : null;
+  const vibes = [...document.querySelectorAll("#addForm input[name=avibe]:checked")].map(i => i.value);
+  const problem =
+    address.length < 8 || !/\d/.test(address) ? "Enter a full street address, including the number." :
+    !(rent >= 300 && rent <= 20000) ? "Rent must be between $300 and $20,000." :
+    !(beds >= 0 && beds <= 10) ? "Bedrooms must be 0 (studio) to 10." :
+    !(baths >= 0 && baths <= 10) ? "Bathrooms must be 0 to 10." :
+    sqft !== null && !(sqft >= 50 && sqft <= 20000) ? "Square footage looks off." :
+    vibes.length < 1 || vibes.length > 3 ? "Pick 1 to 3 vibes." :
+    !$("#a-consent").checked ? "Please check the box to confirm you can post this listing." : "";
+  if (problem) { msg.textContent = problem; return; }
+
+  let times = [];
+  try { times = JSON.parse(localStorage.getItem("pakk.submits") || "[]").filter(t => Date.now() - t < 3600e3); } catch (x) {}
+  if (times.length >= 3) { msg.textContent = "You've added a few listings already. Please try again in an hour."; return; }
+
+  btn.disabled = true;
+  try {
+    msg.textContent = "Finding that address…";
+    let g;
+    try { g = await geocode(address); } catch (x) { msg.textContent = "Address lookup failed. Check your connection and try again."; return; }
+    if (!g) { msg.textContent = "We couldn't find that address. Check the spelling and include the city and ZIP."; return; }
+    msg.textContent = "Saving…";
+    const body = {address, lat:g.lat, lng:g.lon, rent, beds, baths, sqft, property_type:$("#a-type").value || null,
+      vibes, description:$("#a-desc").value.trim() || null, contact:$("#a-contact").value.trim() || null};
+    const r = await fetch(dbTable(), {method:"POST", headers:{...dbHeaders(), Prefer:"return=minimal"}, body:JSON.stringify(body)});
+    if (!r.ok) throw new Error(r.status);
+    times.push(Date.now());
+    try { localStorage.setItem("pakk.submits", JSON.stringify(times)); } catch (x) {}
+    $("#addForm").reset();
+    msg.textContent = "Thanks! Your listing was submitted and will appear after review.";
+  } catch (x) {
+    msg.textContent = "Something went wrong saving your listing. Please try again later.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---------------------------------------------------------------- Search + login + preferences
 // Landing search: look up the ZIP, save preferences, go to login
 $("#searchForm").addEventListener("submit", async e => {
   e.preventDefault();
