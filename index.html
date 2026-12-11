@@ -10,13 +10,18 @@
   /* Added for real listings, deeper vibes, and the community database */
   .match{cursor:pointer;display:block}
   .match.is-selected{outline:3px solid #0F766E;outline-offset:-3px}
+  [hidden]{display:none !important}
+  #savedToggle[aria-pressed="true"]{outline:2px solid #0F766E}
   .how{margin:.75rem 0 1rem;padding:.8rem 1.1rem;border-radius:14px;background:rgba(15,118,110,.08);font-size:.92rem;line-height:1.5}
   .how summary{cursor:pointer;font-weight:700}
   .how ul{margin:.6rem 0;padding-left:1.1rem}
   .how p{margin:.5rem 0 0}
-  #detail,#addDlg{border:none;border-radius:18px;padding:1.5rem;width:min(94vw,560px);max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit}
-  #detail::backdrop,#addDlg::backdrop{background:rgba(0,0,0,.45)}
-  #detail h3,#addDlg h3{margin:0 0 .25rem}
+  #detail,#addDlg,#howDlg{border:none;border-radius:18px;padding:1.5rem;width:min(94vw,560px);max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit}
+  #detail::backdrop,#addDlg::backdrop,#howDlg::backdrop{background:rgba(0,0,0,.45)}
+  #detail h3,#addDlg h3,#howDlg h3{margin:0 0 .25rem}
+  .howlist{padding-left:1.2rem;line-height:1.55}
+  .howlist li{margin:.6rem 0}
+  #howDlg .dlg-actions{display:flex;justify-content:flex-end;margin-top:1rem}
   #detail h4{margin:1.3rem 0 .4rem;font-size:1rem}
   #detail .addr{color:#666;margin:0}
   #detail dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:1.1rem 0}
@@ -45,6 +50,46 @@
   #addDlg .consent{display:flex;gap:.5rem;align-items:flex-start;font-size:.85rem;color:#555}
   #addDlg .dlg-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
   #addDlg .msg{min-height:1.3em;margin:.4rem 0 0;font-size:.9rem}
+  /* Log in + sign up screens */
+  #login.screen,#signup.screen{padding:0}
+  .auth{min-height:100vh;width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(300px,5fr) minmax(340px,6fr);background:#FAFAF9;color:#14110F;font-family:inherit;text-align:left}
+  .auth *{box-sizing:border-box}
+  .auth-brand{background:linear-gradient(160deg,#0F766E,#0B4A45);color:#fff;padding:2.2rem clamp(1.5rem,4vw,3.5rem);display:flex;flex-direction:column}
+  .auth-logo{align-self:flex-start;background:none;border:0;padding:0;color:#fff;font:800 1.7rem inherit;font-family:inherit;cursor:pointer;letter-spacing:.01em}
+  .auth-pitch{margin:auto 0;padding:2rem 0;max-width:30rem}
+  .auth-pitch h2{margin:0 0 1.5rem;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.12;letter-spacing:-.02em;color:#fff}
+  .auth-pitch ul{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+  .auth-pitch li{display:grid;gap:.15rem;padding-left:1rem;border-left:3px solid rgba(255,255,255,.4)}
+  .auth-pitch li b{font-size:1.02rem}
+  .auth-pitch li span{font-size:.93rem;opacity:.85;line-height:1.45}
+  .auth-side{display:flex;align-items:center;justify-content:center;padding:2.5rem 1.25rem}
+  .auth-card{width:100%;max-width:26rem;background:#fff;border:1px solid #E7E5E4;border-radius:20px;padding:2rem 1.75rem;box-shadow:0 20px 50px -25px rgba(15,118,110,.35)}
+  .auth-card h2{margin:0 0 .4rem;font-size:1.6rem;letter-spacing:-.02em;color:#14110F}
+  .auth-sub{margin:0 0 1.3rem;color:#57534E;font-size:.95rem;line-height:1.5}
+  .auth-card label{display:block;margin:.9rem 0 .35rem;font-weight:600;font-size:.88rem;color:#14110F}
+  .auth-card input:not([type=checkbox]){width:100%;padding:.8rem .9rem;border:1px solid #D6D3D1;border-radius:10px;font:inherit;font-size:1rem;color:#14110F;background:#fff}
+  .auth-card input:not([type=checkbox]):focus{outline:none;border-color:#0F766E;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+  .auth-code{text-align:center;letter-spacing:.45em;font-size:1.5rem !important;font-weight:700}
+  .auth-check{display:flex !important;gap:.55rem;align-items:flex-start;font-weight:400 !important;font-size:.85rem !important;color:#57534E !important;margin-top:1rem !important}
+  .auth-check input{margin-top:.2rem}
+  .auth-btn{display:block;width:100%;margin-top:1.2rem;padding:.9rem 1rem;border:0;border-radius:12px;background:#0F766E;color:#fff;font:600 1rem inherit;font-family:inherit;cursor:pointer}
+  .auth-btn:hover{background:#0B5A54}
+  .auth-btn:disabled{opacity:.55;cursor:not-allowed}
+  .auth-link{background:none;border:0;padding:0;color:#0F766E;font:600 .9rem inherit;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .auth-link:disabled{color:#8a8a8a;cursor:default;text-decoration:none}
+  .auth-row{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+  .auth-msg{min-height:1.4em;margin:1rem 0 0;font-size:.9rem;color:#57534E;line-height:1.45}
+  .auth-msg.err{color:#B42318}
+  .auth-msg.ok{color:#0B5A54}
+  .auth-notice{margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#FEF3C7;color:#6B4E00;font-size:.88rem}
+  .auth-switch{margin:.9rem 0 0;font-size:.9rem;color:#57534E}
+  .auth-switch + .auth-switch{margin-top:.4rem}
+  @media (max-width:820px){
+    .auth{grid-template-columns:1fr}
+    .auth-brand{padding:1.4rem 1.5rem}
+    .auth-pitch{display:none}
+    .auth-side{padding:1.5rem 1rem 2.5rem}
+  }
 </style>
 </head>
 <body>
@@ -54,15 +99,14 @@
   <header class="nav">
     <button class="logo" type="button" data-go="landing" aria-label="PAKK home">PAKK</button>
     <ul>
-      <li><a href="#">How it works</a></li>
-      <li><a href="#">Neighborhoods</a></li>
-      <li><a href="#">Stories</a></li>
-      <li><button class="btn-login" data-go="login">Log in</button></li>
+      <li><a href="#" id="navHow">How it works</a></li>
+      <li><button class="btn-login" type="button" id="navLogin" data-go="login">Log in</button></li>
+      <li id="navSignupLi"><button class="btn-login" type="button" data-go="signup">Sign up</button></li>
     </ul>
   </header>
   <div class="hero">
     <h1>Find a home that fits your <em>life</em> and your budget.</h1>
-    <p>We match commute times, neighborhood culture, and true monthly costs&mdash;so you can live where life works.</p>
+    <p>We match commute times, neighborhood vibe, and community details&mdash;so you can live where life works.</p>
   </div>
   <form class="search" id="searchForm">
     <div class="field"><label for="s-loc">Location</label><input id="s-loc" placeholder="ZIP code, e.g. 07030" value="07030" inputmode="numeric" maxlength="10" autocomplete="postal-code"></div>
@@ -88,18 +132,105 @@
   <p class="msg" id="s-msg" role="status"></p>
 </section>
 
-<!-- Screen 2: Login -->
+<!-- Screen 2: Log in -->
 <section class="screen dark" id="login">
-  <header class="nav"><button class="logo" type="button" data-go="landing" aria-label="PAKK home">PAKK</button></header>
-  <div class="login-wrap">
-    <form class="card-login" id="loginForm">
-      <h2>Welcome Back</h2>
-      <p class="sub">Sign in to see your saved homes and newest neighborhood matches.</p>
-      <label for="user">Username</label><input id="user" autocomplete="username" required>
-      <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required>
-      <button class="btn-primary" type="submit">Log in</button>
-      <button class="back" type="button" data-go="landing">Back to search</button>
-    </form>
+  <div class="auth">
+    <aside class="auth-brand">
+      <button class="auth-logo" type="button" data-go="landing" aria-label="PAKK home">PAKK</button>
+      <div class="auth-pitch">
+        <h2>Find a home that fits your life.</h2>
+        <ul>
+          <li><b>Match by vibe</b><span>Rank homes by walkability, nightlife, green space, and more.</span></li>
+          <li><b>Know the neighborhood</b><span>See what's within a 10-minute walk and where the nearest services are.</span></li>
+          <li><b>Save your shortlist</b><span>Keep the homes you like, on any device.</span></li>
+        </ul>
+      </div>
+    </aside>
+    <div class="auth-side">
+      <div class="auth-card">
+        <p class="auth-notice" id="login-notice" hidden>Accounts aren't set up yet, so you can browse as a guest for now.</p>
+
+        <form id="login-form" novalidate>
+          <h2>Log in</h2>
+          <p class="auth-sub">Enter your email and we'll send you a one-time login code. No password needed.</p>
+          <label for="login-email">Email address</label>
+          <input id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <button class="auth-btn" type="submit" id="login-send">Send login code</button>
+        </form>
+
+        <form id="login-codebox" novalidate hidden>
+          <h2>Check your email</h2>
+          <p class="auth-sub">We sent a code to <strong id="login-sentto"></strong>. It can take a minute to arrive.</p>
+          <label for="login-code">Enter your code</label>
+          <input id="login-code" class="auth-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000">
+          <button class="auth-btn" type="submit" id="login-verify">Verify and log in</button>
+          <div class="auth-row">
+            <button class="auth-link" type="button" id="login-resend">Resend code</button>
+            <button class="auth-link" type="button" id="login-change">Use a different email</button>
+          </div>
+        </form>
+
+        <div id="login-notfound" hidden>
+          <h2>No account found</h2>
+          <p class="auth-sub">We couldn't find a PAKK account for <strong id="login-nfemail"></strong>.</p>
+          <button class="auth-btn" type="button" id="login-nf-signup">Create an account</button>
+          <div class="auth-row"><button class="auth-link" type="button" id="login-nf-retry">Try a different email</button></div>
+        </div>
+
+        <p class="auth-msg" id="login-msg" role="status"></p>
+        <p class="auth-switch">New to PAKK? <button class="auth-link" type="button" data-go="signup">Create an account</button></p>
+        <p class="auth-switch"><button class="auth-link" type="button" data-guest>Continue as guest</button> &middot; <button class="auth-link" type="button" data-go="landing">Back to search</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 2b: Sign up -->
+<section class="screen dark" id="signup">
+  <div class="auth">
+    <aside class="auth-brand">
+      <button class="auth-logo" type="button" data-go="landing" aria-label="PAKK home">PAKK</button>
+      <div class="auth-pitch">
+        <h2>Find a home that fits your life.</h2>
+        <ul>
+          <li><b>Match by vibe</b><span>Rank homes by walkability, nightlife, green space, and more.</span></li>
+          <li><b>Know the neighborhood</b><span>See what's within a 10-minute walk and where the nearest services are.</span></li>
+          <li><b>Save your shortlist</b><span>Keep the homes you like, on any device.</span></li>
+        </ul>
+      </div>
+    </aside>
+    <div class="auth-side">
+      <div class="auth-card">
+        <p class="auth-notice" id="signup-notice" hidden>Accounts aren't set up yet, so you can browse as a guest for now.</p>
+
+        <form id="signup-form" novalidate>
+          <h2>Create your account</h2>
+          <p class="auth-sub">It takes a minute. We'll email you a one-time code to confirm your address. No password needed.</p>
+          <label for="signup-name">Your name</label>
+          <input id="signup-name" autocomplete="name" maxlength="80" placeholder="Alex Rivera">
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <label class="auth-check"><input type="checkbox" id="signup-consent"> <span>I understand PAKK will store my name and email address to run my account.</span></label>
+          <button class="auth-btn" type="submit" id="signup-send">Create account</button>
+        </form>
+
+        <form id="signup-codebox" novalidate hidden>
+          <h2>Confirm your email</h2>
+          <p class="auth-sub">We sent a code to <strong id="signup-sentto"></strong>. It can take a minute to arrive.</p>
+          <label for="signup-code">Enter your code</label>
+          <input id="signup-code" class="auth-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000">
+          <button class="auth-btn" type="submit" id="signup-verify">Verify and continue</button>
+          <div class="auth-row">
+            <button class="auth-link" type="button" id="signup-resend">Resend code</button>
+            <button class="auth-link" type="button" id="signup-change">Use a different email</button>
+          </div>
+        </form>
+
+        <p class="auth-msg" id="signup-msg" role="status"></p>
+        <p class="auth-switch">Already have an account? <button class="auth-link" type="button" data-go="login">Log in</button></p>
+        <p class="auth-switch"><button class="auth-link" type="button" data-guest>Continue as guest</button> &middot; <button class="auth-link" type="button" data-go="landing">Back to search</button></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -124,6 +255,8 @@
     <div class="field"><label>Vibe</label><strong id="v-vibe"></strong></div>
     <button class="btn-edit" type="button" id="editPrefs">Edit preferences</button>
     <button class="btn-edit" type="button" id="addListingBtn">Add a listing</button>
+    <button class="btn-edit" type="button" id="savedToggle" aria-pressed="false">Saved homes (0)</button>
+    <button class="btn-edit" type="button" id="signOutBtn" hidden>Sign out</button>
   </div>
 
   <details class="how">
@@ -224,11 +357,22 @@
   </form>
 </dialog>
 
+<!-- How it works -->
+<dialog id="howDlg" aria-labelledby="howTitle">
+  <h3 id="howTitle">How PAKK works</h3>
+  <ol class="howlist">
+    <li><b>Tell us what you need.</b> Add your ZIP code, budget, and how you commute.</li>
+    <li><b>Pick a vibe.</b> Walkable &amp; lively, Quiet &amp; residential, Nightlife &amp; dining, Green &amp; outdoorsy, or Family-friendly. Every home is scored against real places within a 10-minute walk.</li>
+    <li><b>Explore and save.</b> See what's around each home, where the nearest services are, and save the homes you like. You can also add a listing yourself.</li>
+  </ol>
+  <div class="dlg-actions"><button class="btn-solid" type="button" id="howClose">Got it</button></div>
+</dialog>
+
 <script>
 // ---------------------------------------------------------------- Configuration
 // Community database (Supabase). Leave both empty until you finish the setup steps; the site works without it.
-const SUPABASE_URL = "https://pekoavzqozegasgczjcj.supabase.co";   // e.g. "https://abcdxyz.supabase.co"
-const SUPABASE_KEY = "sb_publishable_GlU0MsjT7kIIplpIZXpEIA_ecQT6MI_";   // the PUBLIC "anon" or "publishable" key (safe to put in the page)
+const SUPABASE_URL = "";   // e.g. "https://abcdxyz.supabase.co"
+const SUPABASE_KEY = "";   // the PUBLIC "anon" or "publishable" key (safe to put in the page)
 
 const MIDTOWN = {name:"Midtown Manhattan", lat:40.7484, lon:-73.9878};
 const HOBOKEN = {name:"Hoboken, NJ 07030", lat:40.7440, lon:-74.0324};
@@ -242,12 +386,14 @@ const MODES = {
 
 const MAX_SHOWN = 30;      // cards shown at once
 const MIN_MATCH = 50;      // when a vibe is chosen, hide homes scoring below this (0-100)
-const SEL_KEY = "pakk.selectedHome";
+const GUEST_KEY = "pakk.savedHomes";
 const VIBE_LIST = ["Walkable & lively", "Quiet & residential", "Nightlife & dining", "Green & outdoorsy", "Family-friendly"];
 
 let homes = [], rentHomes = [], communityHomes = [];
-let updated = "", loadError = "", dbStatus = "off", selectedId = null;
-try { selectedId = localStorage.getItem(SEL_KEY); } catch (e) {}
+let updated = "", loadError = "", dbStatus = "off", syncMsg = "";
+const loadGuest = () => { try { return JSON.parse(localStorage.getItem(GUEST_KEY) || "[]").filter(x => typeof x === "string"); } catch (e) { return []; } };
+const setGuest = ids => { try { localStorage.setItem(GUEST_KEY, JSON.stringify(ids)); } catch (e) {} };
+let saved = new Set(loadGuest()), savedOnly = false;
 
 // ---------------------------------------------------------------- Data: RentCast listings.json
 function normalize(l) {
@@ -315,7 +461,14 @@ const show = id => {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   window.scrollTo(0, 0);
 };
-document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  const go = b.dataset.go;
+  if (go === "login" || go === "signup") {
+    if (signedIn()) { render(); show("matches"); } else openAuth(go);
+    return;
+  }
+  show(go);
+}));
 
 const parseBudget = v => parseInt(String(v).replace(/\D/g, ""), 10) || 0;
 const avg = (list, f) => Math.round(list.reduce((sum, x) => sum + f(x), 0) / list.length);
@@ -402,18 +555,22 @@ function render() {
   const {area, dest, mode, maxMin, budget} = prefs;
   const m = MODES[mode];
   const vibe = prefs.vibe && prefs.vibe !== "other" ? prefs.vibe : null; // custom vibes don't filter
-  const nearby = homes.filter(h => miles(h, area) <= 5)
-    .map(h => ({...h, min: commuteMin(h, dest, mode), under: budget - h.price, match: vibe ? vibeMatch(h, vibe) : null}));
-  const fits = nearby.filter(h => h.min <= maxMin && h.under >= 0 && (!vibe || h.match >= MIN_MATCH))
-    .sort((a, b) => vibe ? (b.match - a.match || a.min - b.min) : a.min - b.min);
+  updateAccountUI();
+  const calc = h => ({...h, min: commuteMin(h, dest, mode), under: budget - h.price, match: vibe ? vibeMatch(h, vibe) : null});
+  const nearby = homes.filter(h => miles(h, area) <= 5).map(calc);
+  const fits = savedOnly
+    ? homes.filter(h => saved.has(h.id)).map(calc).sort((a, b) => a.min - b.min)
+    : nearby.filter(h => h.min <= maxMin && h.under >= 0 && (!vibe || h.match >= MIN_MATCH))
+        .sort((a, b) => vibe ? (b.match - a.match || a.min - b.min) : a.min - b.min);
   const shown = fits.slice(0, MAX_SHOWN);
 
-  let note = `Showing homes near ${area.name}. Commute times are estimated ${m.phrase} to ${dest.name}.`;
-  if (vibe) note += ` Ranked by ${vibe} match.`;
+  let note = savedOnly ? "Showing your saved homes." : `Showing homes near ${area.name}. Commute times are estimated ${m.phrase} to ${dest.name}.`;
+  if (vibe && !savedOnly) note += ` Ranked by ${vibe} match.`;
   if (fits.length > MAX_SHOWN) note += ` Showing the top ${MAX_SHOWN}.`;
   if (homes.length) note += ` Our database has ${homes.length} listings (${rentHomes.length} from RentCast` + (communityHomes.length ? `, ${communityHomes.length} community-posted` : "") + ").";
   if (updated) note += ` Updated ${updated}.`;
   if (dbStatus === "error") note += " Community listings couldn't be loaded right now.";
+  if (syncMsg) note += " " + syncMsg;
   $("#areaNote").textContent = note;
 
   $("#v-loc").textContent = area.name;
@@ -423,7 +580,8 @@ function render() {
   $("#count").textContent = fits.length;
   $("#newCount").textContent = fits.filter(h => h.days != null && h.days <= 7).length;
 
-  $("#w-budget").textContent = fits.length ? `Average savings of $${avg(fits, h => h.under)}/month` : "No matches yet";
+  $("#w-budget").textContent = !fits.length ? "No matches yet" :
+    avg(fits, h => h.under) >= 0 ? `Average savings of $${avg(fits, h => h.under)}/month` : `Average of $${-avg(fits, h => h.under)}/month over budget`;
   $("#w-commute").textContent = fits.length ? `Average trip is ${avg(fits, h => h.min)} min ${m.phrase}` : "No matches yet";
   $("#w-vibe").textContent = !vibe ? "Choose a vibe to rank homes by fit" : fits.length ? `Average ${vibe} match is ${avg(fits, h => h.match)}%` : "No matches yet";
   $("#w-fresh").textContent = fits.length ? `Average listing is ${avg(fits, h => h.days || 0)} days old` : "No matches yet";
@@ -431,34 +589,46 @@ function render() {
   let empty = "";
   if (!homes.length && loadError) empty = loadError;
   else if (!homes.length) empty = "Loading listings…";
+  else if (savedOnly && !fits.length) empty = "You haven't saved any homes yet. Tap Save home on a listing. Saved homes that are no longer listed won't show up here.";
   else if (!nearby.length) empty = "We don't have listings near that ZIP yet. We cover Hoboken and nearby Hudson County towns, so try 07030. You can also add a listing yourself.";
   else if (!fits.length) empty = "No homes fit those limits. Try a longer commute, a higher budget, or a different vibe.";
 
   $("#list").innerHTML = empty ? `<div class="empty">${esc(empty)}</div>` : shown.map(h => `
-    <article class="match${h.id === selectedId ? " is-selected" : ""}" data-id="${esc(h.id)}">
+    <article class="match${saved.has(h.id) ? " is-selected" : ""}" data-id="${esc(h.id)}">
       <div class="info">
         <div class="row"><h3>${esc(h.name)}</h3><span class="price">$${h.price.toLocaleString()}</span></div>
         <div class="hood">${esc(h.hood)}</div>
         <div class="metrics">
           <div><b>${h.min} min</b><span>est. ${m.phrase}</span></div>
           <div><b>${bedLabel(h.beds)}</b><span>${esc(h.baths ?? "—")} bath</span></div>
-          <div><b>$${h.under}</b><span>Under budget</span></div>
+          <div><b>${h.under >= 0 ? "$" + h.under : "-$" + (-h.under)}</b><span>${h.under >= 0 ? "Under budget" : "Over budget"}</span></div>
         </div>
         <div class="tags">${cardTags(h, vibe).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="actions">
           <button class="btn-ghost" type="button" data-details="${esc(h.id)}">View Details</button>
-          <button class="btn-solid" type="button" data-select="${esc(h.id)}">${h.id === selectedId ? "Selected ✓" : "Select home"}</button>
+          <button class="btn-solid" type="button" data-select="${esc(h.id)}">${saved.has(h.id) ? "Saved ✓" : "Save home"}</button>
         </div>
       </div>
     </article>`).join("");
 }
 
 // ---------------------------------------------------------------- Selecting + details
-function toggleSelect(id) {
-  selectedId = selectedId === id ? null : id;
-  try { selectedId ? localStorage.setItem(SEL_KEY, selectedId) : localStorage.removeItem(SEL_KEY); } catch (e) {}
+// Saving a home: kept in this browser for guests, and in the account when signed in
+async function toggleSelect(id) {
+  const adding = !saved.has(id);
+  if (adding) saved.add(id); else saved.delete(id);
+  if (!signedIn()) setGuest([...saved]);
   render();
   if ($("#detail").open) openDetail(id);
+  if (signedIn()) {
+    try {
+      const r = adding
+        ? await userFetch("saved_homes?on_conflict=user_id,listing_id", {method:"POST", headers:{Prefer:"resolution=ignore-duplicates,return=minimal"}, body:JSON.stringify({listing_id:id})})
+        : await userFetch("saved_homes?listing_id=eq." + encodeURIComponent(id), {method:"DELETE", headers:{Prefer:"return=minimal"}});
+      if (!r.ok) throw new Error(r.status);
+      if (syncMsg) { syncMsg = ""; render(); }
+    } catch (e) { syncMsg = "Couldn't sync your saved homes just now."; render(); }
+  }
 }
 
 const COUNT_LABELS = [["cafes","Cafes"],["restaurants","Restaurants & fast food"],["bars","Bars & pubs"],["grocery","Grocery & convenience"],
@@ -503,7 +673,7 @@ function safetySection(h) {
 function openDetail(id) {
   const h = homes.find(x => x.id === id);
   if (!h) return;
-  const sel = id === selectedId;
+  const sel = saved.has(id);
   const rows = [
     ["Rent", "$" + h.price.toLocaleString() + "/mo"],
     ["Bedrooms", bedLabel(h.beds)],
@@ -530,7 +700,7 @@ function openDetail(id) {
     ${h.desc ? `<p class="desc">${esc(h.desc)}</p>` : ""}
     <div class="dlg-actions">
       ${tel ? `<a class="btn-primary call-link" href="tel:${esc(tel)}">Call ${esc(phoneText(h.phone))} to request a tour</a>` : ""}
-      <button class="btn-solid" type="button" id="detailSelect">${sel ? "Selected ✓" : "Select home"}</button>
+      <button class="btn-solid" type="button" id="detailSelect">${sel ? "Saved ✓" : "Save home"}</button>
       <button class="btn-ghost" type="button" id="detailClose">Close</button>
     </div>
     ${vibeSection(h)}
@@ -627,10 +797,240 @@ $("#searchForm").addEventListener("submit", async e => {
     budget: parseBudget($("#s-budget").value) || prefs.budget,
     vibe: $("#s-vibe").value, other: $("#landing .other").value.trim()
   });
-  show("login");
+  if (signedIn()) { render(); show("matches"); } else openAuth("login");
 });
 
-$("#loginForm").addEventListener("submit", e => { e.preventDefault(); render(); show("matches"); });
+// ---------------------------------------------------------------- Accounts: sign in with an email + one-time code
+const SESSION_KEY = "pakk.session";
+let session = null;
+try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) {}
+const signedIn = () => !!(session && session.access_token);
+const authBase = () => SUPABASE_URL.replace(/\/+$/, "") + "/auth/v1";
+
+function saveSession(tokens) {
+  session = tokens ? {
+    access_token: tokens.access_token, refresh_token: tokens.refresh_token,
+    expires_at: tokens.expires_at || Math.floor(Date.now() / 1000) + (tokens.expires_in || 3600),
+    email: (tokens.user && tokens.user.email) || (session && session.email) || "",
+    name: (tokens.user && tokens.user.user_metadata && tokens.user.user_metadata.full_name) || (session && session.name) || ""
+  } : null;
+  try { session ? localStorage.setItem(SESSION_KEY, JSON.stringify(session)) : localStorage.removeItem(SESSION_KEY); } catch (e) {}
+}
+async function authPost(path, body, token) {
+  const h = {apikey:SUPABASE_KEY, "Content-Type":"application/json"};
+  if (token) h.Authorization = "Bearer " + token;
+  const r = await fetch(authBase() + path, {method:"POST", headers:h, body:JSON.stringify(body)});
+  let data = null;
+  try { data = await r.json(); } catch (e) {}
+  return {ok:r.ok, status:r.status, data};
+}
+// Returns a valid access token, refreshing it when it is about to expire
+async function freshToken() {
+  if (!signedIn()) return null;
+  if (session.expires_at - 60 > Date.now() / 1000) return session.access_token;
+  try {
+    const r = await authPost("/token?grant_type=refresh_token", {refresh_token:session.refresh_token});
+    if (!r.ok || !r.data || !r.data.access_token) { saveSession(null); updateAccountUI(); return null; }
+    saveSession(r.data);
+    return session.access_token;
+  } catch (e) { return null; } // offline: keep the session, try again later
+}
+async function userFetch(path, opts = {}) {
+  const token = await freshToken();
+  if (!token) throw new Error("not signed in");
+  return fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/" + path,
+    {...opts, headers:{apikey:SUPABASE_KEY, Authorization:"Bearer " + token, "Content-Type":"application/json", ...(opts.headers || {})}});
+}
+async function loadSavedFromAccount() {
+  const r = await userFetch("saved_homes?select=listing_id&limit=1000");
+  if (!r.ok) throw new Error(r.status);
+  return new Set((await r.json()).map(x => x.listing_id));
+}
+// After signing in: move homes saved as a guest into the account, then load the account's list
+async function afterSignIn() {
+  try {
+    const guest = loadGuest();
+    if (guest.length) {
+      const r = await userFetch("saved_homes?on_conflict=user_id,listing_id",
+        {method:"POST", headers:{Prefer:"resolution=ignore-duplicates,return=minimal"}, body:JSON.stringify(guest.map(id => ({listing_id:id})))});
+      if (r.ok) setGuest([]);
+    }
+    saved = await loadSavedFromAccount();
+    syncMsg = "";
+  } catch (e) { syncMsg = "Couldn't load your saved homes just now."; }
+}
+
+function updateAccountUI() {
+  const on = signedIn();
+  $("#signOutBtn").hidden = !on;
+  $("#signOutBtn").textContent = on ? "Sign out (" + (session.name || session.email || "account") + ")" : "Sign out";
+  $("#navLogin").textContent = on ? "My matches" : "Log in";
+  $("#navSignupLi").hidden = on;
+  $("#savedToggle").textContent = `Saved homes (${saved.size})`;
+  $("#savedToggle").setAttribute("aria-pressed", String(savedOnly));
+}
+
+// Log in and sign up screens: both use an emailed one-time code
+const AUTH = {email:"", prefix:"login", resendAt:0, timer:null};
+const aEl = (p, k) => $("#" + p + "-" + k);
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function setMsg(p, text, kind) { const m = aEl(p, "msg"); m.textContent = text || ""; m.className = "auth-msg" + (kind ? " " + kind : ""); }
+function showStep(p, step) {
+  aEl(p, "form").hidden = step !== "form";
+  aEl(p, "codebox").hidden = step !== "code";
+  if (p === "login") aEl(p, "notfound").hidden = step !== "notfound";
+}
+function openAuth(p, email) {
+  clearInterval(AUTH.timer);
+  ["login", "signup"].forEach(x => { showStep(x, "form"); setMsg(x, ""); aEl(x, "code").value = ""; });
+  if (email) aEl(p, "email").value = email;
+  show(p);
+  aEl(p, p === "signup" && email ? "name" : "email").focus();
+}
+function startCountdown(p) {
+  clearInterval(AUTH.timer);
+  const btn = aEl(p, "resend");
+  const tick = () => {
+    const n = Math.ceil((AUTH.resendAt - Date.now()) / 1000);
+    btn.disabled = n > 0;
+    btn.textContent = n > 0 ? `Resend code in ${n}s` : "Resend code";
+    if (n <= 0) clearInterval(AUTH.timer);
+  };
+  tick();
+  AUTH.timer = setInterval(tick, 500);
+}
+// Asks for a code. create=false only works for people who already have an account.
+async function otpRequest(email, create, data) {
+  const body = {email, create_user:create};
+  if (data) body.data = data;
+  const r = await authPost("/otp", body);
+  if (r.ok) { AUTH.resendAt = Date.now() + 60000; return "sent"; }
+  const code = r.data && (r.data.error_code || r.data.code);
+  const text = String((r.data && (r.data.msg || r.data.message)) || "");
+  if (code === "otp_disabled" || /signups not allowed/i.test(text)) return "notfound";
+  if (r.status === 429 || code === "over_email_send_rate_limit" || code === "over_request_rate_limit") return "ratelimit";
+  if (code === "email_address_invalid" || code === "validation_failed") return "invalid";
+  if (code === "email_address_not_authorized") return "notauthorized";
+  return "error";
+}
+const OTP_ERR = {
+  ratelimit:"Too many requests. Please wait a minute and try again.",
+  invalid:"That email address doesn't look valid.",
+  notauthorized:"We can't email that address yet because email sending isn't fully set up.",
+  notfound:"New accounts aren't being accepted right now.",
+  error:"We couldn't send a code right now. Please try again later."
+};
+const NETWORK_ERR = "Network problem. Check your connection and try again.";
+function enterCodeStep(p, email, note) {
+  AUTH.email = email; AUTH.prefix = p;
+  aEl(p, "sentto").textContent = email;
+  showStep(p, "code");
+  setMsg(p, note || "", "ok");
+  startCountdown(p);
+  aEl(p, "code").focus();
+}
+
+// Log in: only existing accounts. Unknown emails get sent to sign up.
+$("#login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!dbOn()) { setMsg("login", "Log in isn't set up yet. You can continue as a guest.", "err"); return; }
+  const email = aEl("login", "email").value.trim().toLowerCase();
+  if (!validEmail(email)) { setMsg("login", "Enter a valid email address.", "err"); return; }
+  const btn = aEl("login", "send");
+  btn.disabled = true;
+  setMsg("login", "Checking your account…");
+  try {
+    const res = await otpRequest(email, false);
+    if (res === "sent") { setMsg("login", ""); enterCodeStep("login", email); }
+    else if (res === "notfound") { setMsg("login", ""); AUTH.email = email; aEl("login", "nfemail").textContent = email; showStep("login", "notfound"); }
+    else setMsg("login", OTP_ERR[res] || OTP_ERR.error, "err");
+  } catch (x) {
+    setMsg("login", NETWORK_ERR, "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+$("#login-nf-signup").addEventListener("click", () => openAuth("signup", AUTH.email));
+$("#login-nf-retry").addEventListener("click", () => { showStep("login", "form"); setMsg("login", ""); aEl("login", "email").focus(); });
+
+// Sign up: creates the account. If the email already has one, we send a login code instead.
+$("#signup-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!dbOn()) { setMsg("signup", "Sign up isn't set up yet. You can continue as a guest.", "err"); return; }
+  const name = aEl("signup", "name").value.trim().slice(0, 80);
+  const email = aEl("signup", "email").value.trim().toLowerCase();
+  if (!name) { setMsg("signup", "Enter your name.", "err"); return; }
+  if (!validEmail(email)) { setMsg("signup", "Enter a valid email address.", "err"); return; }
+  if (!aEl("signup", "consent").checked) { setMsg("signup", "Please check the box to continue.", "err"); return; }
+  const btn = aEl("signup", "send");
+  btn.disabled = true;
+  setMsg("signup", "Creating your account…");
+  try {
+    let res = await otpRequest(email, false);
+    if (res === "sent") { enterCodeStep("signup", email, "You already have a PAKK account, so we sent a login code instead."); return; }
+    if (res === "notfound") {
+      res = await otpRequest(email, true, {full_name:name});
+      if (res === "sent") { setMsg("signup", ""); enterCodeStep("signup", email); return; }
+    }
+    setMsg("signup", OTP_ERR[res] || OTP_ERR.error, "err");
+  } catch (x) {
+    setMsg("signup", NETWORK_ERR, "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// Code step (same for both screens)
+async function submitCode(p) {
+  const code = aEl(p, "code").value.replace(/\s+/g, "");
+  if (!/^\d{6,10}$/.test(code)) { setMsg(p, "Enter the code from your email (numbers only).", "err"); return; }
+  const btn = aEl(p, "verify");
+  btn.disabled = true;
+  setMsg(p, "Checking your code…");
+  try {
+    const r = await authPost("/verify", {type:"email", email:AUTH.email, token:code});
+    if (!r.ok || !r.data || !r.data.access_token) { setMsg(p, "That code is wrong or has expired. Try again, or request a new one.", "err"); return; }
+    saveSession(r.data);
+    clearInterval(AUTH.timer);
+    ["login", "signup"].forEach(x => { showStep(x, "form"); setMsg(x, ""); aEl(x, "code").value = ""; aEl(x, "email").value = ""; });
+    aEl("signup", "name").value = ""; aEl("signup", "consent").checked = false;
+    await afterSignIn();
+    render();
+    show("matches");
+  } catch (x) {
+    setMsg(p, NETWORK_ERR, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+["login", "signup"].forEach(p => {
+  aEl(p, "codebox").addEventListener("submit", e => { e.preventDefault(); submitCode(p); });
+  aEl(p, "resend").addEventListener("click", async () => {
+    try {
+      const name = p === "signup" ? aEl("signup", "name").value.trim() : "";
+      const res = await otpRequest(AUTH.email, p === "signup", name ? {full_name:name} : null);
+      if (res === "sent") { setMsg(p, `We sent a new code to ${AUTH.email}.`, "ok"); startCountdown(p); }
+      else setMsg(p, OTP_ERR[res] || OTP_ERR.error, "err");
+    } catch (x) { setMsg(p, NETWORK_ERR, "err"); }
+  });
+  aEl(p, "change").addEventListener("click", () => { clearInterval(AUTH.timer); showStep(p, "form"); aEl(p, "code").value = ""; setMsg(p, ""); aEl(p, "email").focus(); });
+});
+document.querySelectorAll("[data-guest]").forEach(b => b.addEventListener("click", () => { render(); show("matches"); }));
+$("#navHow").addEventListener("click", e => { e.preventDefault(); $("#howDlg").showModal(); });
+$("#howClose").addEventListener("click", () => $("#howDlg").close());
+
+$("#signOutBtn").addEventListener("click", async () => {
+  const token = session && session.access_token;
+  saveSession(null);
+  saved = new Set(loadGuest()); savedOnly = false; syncMsg = "";
+  updateAccountUI(); render(); show("landing");
+  if (token) { try { await authPost("/logout", {}, token); } catch (e) {} }
+});
+$("#savedToggle").addEventListener("click", () => { savedOnly = !savedOnly; render(); });
+
+if (!dbOn()) {
+  ["login", "signup"].forEach(p => { aEl(p, "notice").hidden = false; aEl(p, "send").disabled = true; });
+}
 
 // Edit preferences dialog
 const dlg = $("#prefs");
@@ -667,6 +1067,7 @@ $("#prefsForm").addEventListener("submit", async e => {
 
 render();
 loaded.then(render);
+if (dbOn() && signedIn()) loadSavedFromAccount().then(set => { saved = set; render(); }).catch(() => {});
 </script>
 </body>
 </html>
