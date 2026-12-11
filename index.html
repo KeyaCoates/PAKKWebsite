@@ -236,7 +236,15 @@
 
 <!-- Screen 3: Matches -->
 <section class="screen" id="matches">
-  <button class="logo" type="button" data-go="landing" aria-label="PAKK home">PAKK</button>
+  <div class="matches-topbar">
+    <button class="logo" type="button" data-go="landing" aria-label="PAKK home">PAKK</button>
+    <div class="matches-actions">
+      <button type="button" id="addListingBtn">Add a listing</button>
+      <button type="button" id="savedToggle" aria-pressed="false">Saved homes (0)</button>
+      <button type="button" id="signOutBtn" hidden>Sign out</button>
+    </div>
+  </div>
+
   <div class="head">
     <div>
       <h2>Your matches</h2>
@@ -254,9 +262,6 @@
     <div class="field"><label>Commute</label><strong id="v-commute"></strong></div>
     <div class="field"><label>Vibe</label><strong id="v-vibe"></strong></div>
     <button class="btn-edit" type="button" id="editPrefs">Edit preferences</button>
-    <button class="btn-edit" type="button" id="addListingBtn">Add a listing</button>
-    <button class="btn-edit" type="button" id="savedToggle" aria-pressed="false">Saved homes (0)</button>
-    <button class="btn-edit" type="button" id="signOutBtn" hidden>Sign out</button>
   </div>
 
   <details class="how">
@@ -284,38 +289,6 @@
     </aside>
   </div>
 </section>
-
-<dialog id="prefs" aria-labelledby="prefsTitle">
-  <form id="prefsForm">
-    <h3 id="prefsTitle">Edit preferences</h3>
-    <div class="pf"><label for="p-loc">Location (ZIP code)</label><input id="p-loc" placeholder="e.g. 07030" inputmode="numeric" maxlength="10"></div>
-    <div class="pf"><label for="p-dest">Commute to (ZIP code)</label><input id="p-dest" placeholder="Leave blank for Midtown Manhattan" inputmode="numeric" maxlength="10"></div>
-    <fieldset class="pf"><legend>Commute by</legend>
-      <div class="seg">
-        <label><input type="radio" name="mode" value="drive"><span>Drive</span></label>
-        <label><input type="radio" name="mode" value="bus"><span>Bus</span></label>
-        <label><input type="radio" name="mode" value="train"><span>Train</span></label>
-      </div>
-    </fieldset>
-    <div class="two">
-      <div class="pf"><label for="p-max">Max commute</label>
-        <select id="p-max"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
-      <div class="pf"><label for="p-budget">Max budget ($/mo)</label><input id="p-budget" inputmode="numeric"></div>
-    </div>
-    <div class="pf vibe-field"><label for="p-vibe">Lifestyle vibe</label>
-      <select id="p-vibe" class="vibe-select">
-        <option value="">Any vibe</option><option>Walkable &amp; lively</option><option>Quiet &amp; residential</option><option>Nightlife &amp; dining</option>
-        <option>Green &amp; outdoorsy</option><option>Family-friendly</option><option value="other">Other&hellip;</option>
-      </select>
-      <input class="other" placeholder="Describe your vibe" aria-label="Describe your vibe">
-    </div>
-    <p class="msg dlg-msg" id="p-msg" role="alert"></p>
-    <div class="dlg-actions">
-      <button type="button" class="btn-ghost" id="p-cancel">Cancel</button>
-      <button type="submit" class="btn-primary">Save preferences</button>
-    </div>
-  </form>
-</dialog>
 
 <!-- Listing details -->
 <dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>

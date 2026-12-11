@@ -176,3 +176,103 @@ dialog h3{font-size:1.5rem;font-weight:700;margin-bottom:18px}
 /* ---------- Logo is a button that returns to the front page ---------- */
 button.logo{background:none;border:0;padding:0;cursor:pointer}
 button.logo:hover{opacity:.8}
+
+/* ---------- Matches Top Bar & Filters ---------- */
+#matches .matches-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 22px;
+  gap: 16px;
+}
+
+#matches .matches-topbar .logo {
+  display: block;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+#matches .matches-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#matches .matches-actions button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--forest-deep);
+  font-family: var(--font);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, opacity .15s ease;
+}
+
+#matches .matches-actions #addListingBtn {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+
+#matches .matches-actions #addListingBtn:hover {
+  background: var(--forest-deep);
+}
+
+#matches .matches-actions #savedToggle:hover,
+#matches .matches-actions #signOutBtn:hover {
+  background: var(--mint);
+}
+
+#matches .matches-actions #signOutBtn {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Keep the filter summary bar single-row on desktop */
+#matches .filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+}
+
+#matches .filters #editPrefs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 145px;
+  padding: 12px 20px;
+  border-radius: 0 8px 8px 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  #matches .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #matches .filters #editPrefs {
+    grid-column: 1 / -1;
+    border-radius: 8px;
+    margin: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  #matches .matches-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #matches .matches-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
